@@ -11,7 +11,7 @@ export type Project = {
   approach: string;
   implementation: string;
   outcome: string;
-  images: [string, ...string[]]; // minimal 1 gambar; halaman detail memakai sampai 3
+  images: [string, ...string[]];
   projectUrl: string;
   publishedAt: string;
 };
@@ -165,9 +165,8 @@ export const projects: Project[] = [
       "Saya mengerjakan keseluruhan pipeline pada tugas akhir ini: akuisisi data tegangan dan arus menggunakan sensor INA219 yang dibaca Raspberry Pi melalui I2C dengan laju satu sampel per detik, pelatihan model secara offline, evaluasi dan uji statistik antar model, hingga deployment model terlatih ke Raspberry Pi 3 untuk inferensi real-time.",
     outcome:
       "Analisis per sumber data pada rentang SoC 20% hingga 90% menunjukkan LightGBM mencapai MAE 0,96% pada data lab (satu sel, kapasitas tetap 2,5887 Ah) dan 3,78% pada data NASA (20 baterai dengan kapasitas 0,902 hingga 2,035 Ah). Perbedaan ini mencerminkan variabilitas data NASA yang lebih besar. Pada pengujian di Raspberry Pi 3, LightGBM paling akurat sekaligus tercepat (inferensi 1,02 ms), dengan konsekuensi ukuran model (809 KB) dan penggunaan CPU yang lebih besar. MLPRegressor ringkas (73 KB, 3,26 ms), sedangkan Polynomial Regression paling kecil (3 KB, 4,56 ms). Penggunaan RAM ketiganya sekitar 118 hingga 131 MB, jauh di bawah kapasitas 1 GB, sehingga seluruh model layak dijalankan pada perangkat embedded.",
-    // Tambahkan foto asli nanti (nama file bebas, misalnya soc-1.jpg)
     images: ["/images/projects/SoC1.png","/images/projects/SoC2.png", "/images/projects/SoC3.png"],
-    projectUrl: "https://github.com/xkskhekd/your-repo-here",
+    projectUrl: "https://github.com/xkskhekd/Harvesting_SoC_Estimation",
     publishedAt: "2026",
   },
   {
@@ -194,7 +193,6 @@ export const projects: Project[] = [
       "[DUMMY] Melakukan feature engineering dari data cycle (capacity fade, internal resistance trend), membandingkan model XGBoost/Random Forest sebagai baseline dengan LSTM/GRU untuk menangkap pola degradasi sequential.",
     implementation: "[DUMMY — isi setelah project berjalan]",
     outcome: "[DUMMY — isi setelah project selesai]",
-    // Tambahkan foto asli nanti: ev-battery-rul-2.jpg, ev-battery-rul-3.jpg
     images: ["/images/projects/NOT_YET.png"],
     projectUrl: "https://github.com/xkskhekd/your-repo-here",
     publishedAt: "2026",
@@ -322,9 +320,8 @@ export const projects: Project[] = [
       "Mengembangkan fitur input logbook mingguan dengan batas edit 7 hari, sistem penguncian otomatis, filtering berdasarkan divisi, serta export PDF menggunakan mPDF. Admin memiliki kontrol penuh terhadap data user dan logbook. Sistem diimplementasikan secara fullstack dan digunakan langsung dalam lingkungan kerja.",
     outcome:
       "Sistem berhasil digunakan untuk pencatatan logbook secara digital dan membantu pengelolaan data kegiatan secara lebih terstruktur.",
-    // Tambahkan foto asli nanti: logbook-1.jpg, logbook-2.jpg, logbook-3.jpg
-    images: ["/images/projects/NOT_YET.png"],
-    projectUrl: "https://drive.google.com/your-link-here", // ganti ke link asli
+    images: ["/images/projects/logbook1.png","/images/projects/logbook2.png", "/images/projects/logbook3.png"],
+    projectUrl: "https://github.com/xkskhekd/Logbook_SuperTeam",
     publishedAt: "2025",
   },
 ];
