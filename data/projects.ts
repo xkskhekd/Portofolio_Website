@@ -275,37 +275,30 @@ export const projects: Project[] = [
     projectUrl: "https://sigempi.com/",
     publishedAt: "2025",
   },
-  {
-    slug: "humanoid-robot-reverse-engineering",
-    title: "Reverse Engineering & Rekonstruksi Sistem Kendali Robot Humanoid",
+    {
+    slug: "catch-ball-hand-tracking-game",
+    title: "Catch Ball: Game Bounce Ball Berbasis Hand Tracking dengan Computer Vision",
     category: "other",
     categoryLabel: "Other Projects",
     description:
-      "Project mandiri berbasis riset untuk membongkar, mempelajari, dan merekonstruksi sistem elektronik robot humanoid yang menggunakan custom PCB tanpa mikrokontroler development board (IC disolder langsung). Dikembangkan sebagai bahan pembelajaran sekaligus persiapan kompetisi robotika, project ini masih berjalan hingga saat ini.",
-    tech: [
-      "Reverse Engineering",
-      "PCB Tracing",
-      "IC Identification",
-      "DC Geared Motor",
-      "Position Feedback Sensor",
-      "Sistem Kendali Berbasis Mikrokontroler",
-    ],
+      "Game bounce ball di mana paddle dikendalikan langsung oleh gerakan tangan pemain melalui hand tracking MediaPipe, dipadukan dengan Pygame untuk logika dan tampilan permainan. Dikembangkan sebagai tugas mata kuliah Pengolahan Citra.",
+    tech: ["Python", "MediaPipe", "Pygame", "Hand Tracking", "Computer Vision"],
     result:
-      "Berhasil mengidentifikasi tipe dan fungsi IC pada PCB asli robot melalui proses tracing rangkaian secara manual. Project masih berjalan menuju tahap perancangan sistem kendali gerak baru, sebagai persiapan untuk kompetisi robotika yang akan diikuti.",
+      "Game berhasil berjalan dengan paddle yang dikendalikan oleh gerakan tangan pemain melalui hand tracking MediaPipe.",
     overview:
-      "Merekonstruksi pemahaman terhadap sistem elektronik robot humanoid yang minim dokumentasi, sebagai fondasi untuk merancang sistem kendali gerak yang baru dan dapat dikembangkan lebih lanjut untuk kebutuhan kompetisi.",
+      "Menerapkan hand tracking pada game sederhana sehingga pemain mengendalikan paddle dengan gerakan tangan, sebagai penerapan konsep pengolahan citra pada aplikasi interaktif.",
     problem:
-      "Robot humanoid yang tersedia tidak memiliki dokumentasi teknis maupun mikrokontroler development board yang familiar — seluruh IC kendali disolder langsung ke PCB tanpa label atau referensi yang jelas, sehingga cara kerja sistem elektroniknya harus dipelajari dari nol.",
+      "Permainan umumnya dikendalikan lewat perangkat input seperti keyboard atau mouse. Proyek ini mengeksplorasi kontrol berbasis gerakan tangan yang dibaca dari kamera sebagai penerapan nyata pengolahan citra.",
     approach:
-      "Melakukan tracing rangkaian PCB secara manual untuk memetakan jalur sinyal dan komponen, mengidentifikasi tipe serta fungsi tiap IC melalui datasheet dan analisis pin-out, kemudian mempelajari mekanisme kendali aktuator (DC geared motor dengan sensor feedback posisi) sebelum merancang sistem kendali gerak berbasis mikrokontroler yang baru.",
+      "Memakai MediaPipe untuk mendeteksi posisi tangan dari gambar kamera, lalu memetakan posisi tersebut menjadi gerakan paddle pada game yang dibangun dengan Pygame.",
     implementation:
-      "Saya bertanggung jawab penuh dalam proses reverse engineering, mulai dari pembongkaran fisik robot, tracing jalur PCB, identifikasi komponen IC, hingga dokumentasi cara kerja sistem elektronik asli. Tahap ini menjadi dasar untuk perancangan sistem kendali gerak baru yang sedang saya kembangkan secara bertahap sebagai persiapan kompetisi.",
+      "Saya membangun game dan integrasi hand tracking-nya: membaca posisi tangan dengan MediaPipe, menerjemahkannya menjadi kontrol paddle, serta membuat logika permainan bounce ball dengan Pygame.",
     outcome:
-      "Project menghasilkan pemahaman mendalam terhadap arsitektur elektronik robot humanoid berbasis custom PCB, serta identifikasi komponen kendali yang menjadi fondasi pengembangan sistem kendali gerak baru. Project masih dalam tahap pengembangan aktif menuju kesiapan kompetisi.",
-    // Tambahkan foto asli nanti: robot-humanoid-2.jpg, robot-humanoid-3.jpg
+      "Proyek menghasilkan game interaktif yang dikendalikan oleh gerakan tangan dan menjadi latihan penerapan computer vision pada aplikasi interaktif.",
+    // Tambahkan foto atau GIF gameplay nanti
     images: ["/images/projects/NOT_YET.png"],
-    projectUrl: "https://drive.google.com/your-link-here",
-    publishedAt: "2026",
+    projectUrl: "https://github.com/xkskhekd/your-repo-here", // ganti ke link asli
+    publishedAt: "2024",
   },
   {
     slug: "web-logbook-management-system",

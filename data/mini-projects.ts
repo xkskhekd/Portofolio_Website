@@ -16,6 +16,13 @@ export const miniProjects: MiniProject[] = [
   overview: "Praktik instalasi kelistrikan rumah sederhana (titik lampu, stop kontak, MCB, saklar) dalam program pelatihan kejuruan jurusan.",
 },
 {
+  title: "Reverse Engineering Sistem Kendali Robot Humanoid",
+  category: "electrical",
+  year: "2026",
+  context: "Proyek mandiri - persiapan kompetisi robotika",
+  overview: "Membongkar dan memetakan sistem elektronik robot humanoid berbasis custom PCB tanpa dokumentasi (tracing jalur dan identifikasi IC) sebagai dasar perancangan sistem kendali gerak baru.",
+},
+{
   title: "Simulasi Proteksi Relay Arus Lebih",
   category: "electrical",
   year: "2025",
@@ -110,14 +117,6 @@ export const miniProjects: MiniProject[] = [
   context: "Latihan Mandiri - Tutorial freeCodeCamp",
   overview:
     "Game 2D side-scrolling dari nol pakai JavaScript murni & HTML Canvas, sprite animation, collision detection, particle effects.",
-},
-{
-  title: "Catch Ball: Game dengan Hand Tracking (Computer Vision)",
-  category: "other",
-  year: "2024",
-  context: "Tugas Mata Kuliah Pengolahan Citra",
-  overview:
-    "Game bounce ball dengan paddle dikendalikan gerakan tangan via MediaPipe hand tracking, dipadukan Pygame.",
 },
 {
   title: "Website Si Gempi: Landing Page & Profil Tim",
