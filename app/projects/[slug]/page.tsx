@@ -25,13 +25,13 @@ const fallbackCat = {
 const isPlaceholderImage = (src: string) => src.includes("NOT_YET");
 
 export async function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return projects.filter((p) => !p.hidden).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  if (!project) return {};
+  if (!project || project.hidden) return {};
 
   return {
     title: `${project.title} — Fathi Annaqi`,
@@ -71,11 +71,11 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  if (!project) notFound();
+  if (!project || project.hidden) notFound();
 
   const cat = categoryConfig[project.category] ?? fallbackCat;
   const otherProjects = projects
-    .filter((p) => p.slug !== slug && p.category === project.category)
+    .filter((p) => p.slug !== slug && p.category === project.category && !p.hidden)
     .slice(0, 2);
 
   const [heroImage, detailImage, resultImage] = project.images;

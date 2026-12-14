@@ -14,6 +14,7 @@ export type Project = {
   images: [string, ...string[]];
   projectUrl: string;
   publishedAt: string;
+  hidden?: boolean; // true = kartu disembunyikan (slot tetap, tidak bisa diklik)
 };
 
 export const projects: Project[] = [
@@ -196,6 +197,7 @@ export const projects: Project[] = [
     images: ["/images/projects/NOT_YET.png"],
     projectUrl: "https://github.com/xkskhekd/your-repo-here",
     publishedAt: "2026",
+    hidden: true, // hapus baris ini (atau ubah ke false) untuk memunculkan lagi
   },
   {
     slug: "mirage-emotion-recognition-system",
@@ -299,6 +301,7 @@ export const projects: Project[] = [
     images: ["/images/projects/NOT_YET.png"],
     projectUrl: "https://github.com/xkskhekd/Catch_Ball_N-main",
     publishedAt: "2024",
+    hidden: true, // hapus baris ini (atau ubah ke false) untuk memunculkan lagi
   },
   {
     slug: "web-logbook-management-system",
