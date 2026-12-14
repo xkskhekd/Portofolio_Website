@@ -135,7 +135,7 @@ export default async function ProjectPage({ params }: Props) {
             fill
             priority
             sizes="(max-width: 900px) 100vw, 900px"
-            style={{ objectFit: "cover" }}
+            style={{ objectFit: "contain", background: "#141414" }}
           />
           {!heroIsPlaceholder && (
             <>
@@ -189,13 +189,14 @@ export default async function ProjectPage({ params }: Props) {
         {/* Inline image 2 — hanya tampil kalau gambar ketiga ada */}
         {resultImage && !isPlaceholderImage(resultImage) && (
           <div style={{ marginBottom: "48px" }}>
-            <div style={{ position: "relative", width: "100%", height: "clamp(200px, 45vw, 340px)", borderRadius: "8px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.07)" }}>
+            <div style={{ borderRadius: "8px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.07)", background: "#0B0B0B", display: "flex", justifyContent: "center" }}>
               <Image
                 src={resultImage}
                 alt={`${project.title} — hasil akhir`}
-                fill
+                width={0}
+                height={0}
                 sizes="(max-width: 900px) 100vw, 900px"
-                style={{ objectFit: "cover" }}
+                style={{ width: "100%", height: "auto", display: "block" }}
               />
             </div>
             <p style={{ fontSize: "12px", color: "#6B7280", marginTop: "10px", fontFamily: "monospace", textAlign: "center" }}>

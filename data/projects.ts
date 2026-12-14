@@ -122,8 +122,11 @@ export const projects: Project[] = [
       "Saya merancang dan membangun sistem pemilihan sumber energi beserta EMS berbasis aturan sebagai tugas akhir, mulai dari arsitektur dan rangkaian daya, pemrograman EMS dengan Python pada Raspberry Pi 3, integrasi empat sensor INA219, hingga pengujian 9 skenario untuk mengukur waktu respons switching, efisiensi, dan stabilitas tegangan.",
     outcome:
       "Sistem berhasil menjalankan pemilihan sumber secara otomatis dengan seluruh 9 skenario pengujian dinyatakan lulus. Perpindahan sumber merespons dalam 295,4 hingga 473,8 ms, sedangkan transisi ke kondisi OFF hanya 61,4 hingga 64,5 ms. Efisiensi pengisian baterai berada pada 76,0% hingga 81,6% dengan variasi tegangan terjaga di bawah 1%. Sumber piezoelektrik pada pengujian ini masih berupa emulasi, bukan dari sumber getaran nyata.",
-    // Tambahkan foto asli nanti: rangkaian, grafik pengujian, dll.
-    images: ["/images/projects/NOT_YET.png"],
+    images: [
+      "/images/projects/harvest1.png",
+      "/images/projects/harvest2.png",
+      "/images/projects/harvest3.png"
+    ],
     projectUrl: "https://drive.google.com/your-link-here",
     publishedAt: "2026",
   },
