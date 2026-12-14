@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import SectionWrapper from "@/components/SectionWrapper";
-import { useIsMobile } from "@/hooks/useIsMobile";
 
 const experiences = [
   {
@@ -103,14 +102,12 @@ const typeConfig = {
 };
 
 export default function Experience() {
-  const isMobile = useIsMobile();
-
   return (
     <SectionWrapper id="experience" style={{ background: "rgba(20,20,20,0.4)" }}>
       {/* Header */}
       <div style={{ marginBottom: "48px" }}>
         <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
-          pengalaman
+          Pengalaman
         </p>
         <h2
           style={{
@@ -144,36 +141,31 @@ export default function Experience() {
       <div style={{ position: "relative" }}>
 
         {/* Vertical line */}
-        <div style={{
-          position: "absolute",
-          left: isMobile ? "10px" : "20px",
-          top: 0,
-          bottom: 0,
-          width: "1px",
-          background: "linear-gradient(to bottom, #22C55E, rgba(34,197,94,0.1))",
-        }} />
+        <div
+          className="left-2.5 md:left-5"
+          style={{
+            position: "absolute",
+            top: 0,
+            bottom: 0,
+            width: "1px",
+            background: "linear-gradient(to bottom, #22C55E, rgba(34,197,94,0.1))",
+          }}
+        />
 
-        <div style={{ display: "flex", flexDirection: "column", gap: isMobile ? "20px" : "32px" }}>
+        <div className="flex flex-col gap-5 md:gap-8">
           {experiences.map((exp, i) => {
             const cfg = typeConfig[exp.type as keyof typeof typeConfig];
             return (
               <motion.div
-                key={i}
+                key={`${exp.role}-${exp.period}`}
+                className="flex items-start gap-4 md:gap-8"
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                style={{ display: "flex", gap: isMobile ? "16px" : "32px", alignItems: "flex-start" }}
               >
                 {/* Dot on timeline */}
-                <div style={{
-                  position: "relative",
-                  width: isMobile ? "20px" : "40px",
-                  flexShrink: 0,
-                  display: "flex",
-                  justifyContent: "center",
-                  paddingTop: "20px",
-                }}>
+                <div className="relative flex w-5 shrink-0 justify-center pt-5 md:w-10">
                   <div style={{
                     width: "12px",
                     height: "12px",
@@ -186,25 +178,16 @@ export default function Experience() {
                 </div>
 
                 {/* Card */}
-                <div style={{
-                  flex: 1,
-                  background: "#0B0B0B",
-                  border: "1px solid rgba(255,255,255,0.07)",
-                  borderLeft: `3px solid ${cfg.dot}`,
-                  borderRadius: "12px",
-                  padding: isMobile ? "16px" : "24px",
-                  marginBottom: "8px",
-                  minWidth: 0,
-                }}>
+                <div
+                  className="mb-2 min-w-0 flex-1 rounded-xl p-4 md:p-6"
+                  style={{
+                    background: "#0B0B0B",
+                    border: "1px solid rgba(255,255,255,0.07)",
+                    borderLeft: `3px solid ${cfg.dot}`,
+                  }}
+                >
                   {/* Card header */}
-                  <div style={{
-                    display: "flex",
-                    flexDirection: isMobile ? "column" : "row",
-                    justifyContent: "space-between",
-                    flexWrap: "wrap",
-                    gap: "8px",
-                    marginBottom: "8px",
-                  }}>
+                  <div className="mb-2 flex flex-col flex-wrap justify-between gap-2 md:flex-row">
                     <div>
                       {/* Type badge */}
                       <span style={{
@@ -231,7 +214,7 @@ export default function Experience() {
                       </h3>
                       <p style={{ color: "#22C55E", fontSize: "13px" }}>{exp.company}</p>
                     </div>
-                    <div style={{ textAlign: isMobile ? "left" : "right" }}>
+                    <div className="text-left md:text-right">
                       <p style={{ color: "#9CA3AF", fontSize: "12px", fontFamily: "monospace" }}>
                         {exp.period}
                       </p>

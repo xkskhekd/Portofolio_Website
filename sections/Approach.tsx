@@ -31,7 +31,7 @@ export default function Approach() {
       {/* Header */}
       <div style={{ marginBottom: "48px" }}>
         <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
-          pendekatan
+          Pendekatan
         </p>
         <h2 style={{
           fontFamily: "var(--font-space-grotesk), sans-serif",

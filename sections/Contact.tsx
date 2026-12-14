@@ -4,7 +4,6 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Linkedin, Github, Send } from "lucide-react";
 import SectionWrapper from "@/components/SectionWrapper";
-import { useIsMobile } from "@/hooks/useIsMobile";
 
 const inputStyle: React.CSSProperties = {
   width: "100%",
@@ -51,7 +50,6 @@ const iconBoxStyle: React.CSSProperties = {
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const isMobile = useIsMobile();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -81,17 +79,10 @@ export default function Contact() {
 
   return (
     <SectionWrapper id="contact">
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
-          gap: isMobile ? "48px" : "80px",
-          alignItems: "start",
-        }}
-      >
+        <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-2 md:gap-20">
         <div>
           <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
-            kontak
+            Kontak
           </p>
           <h2
             style={{

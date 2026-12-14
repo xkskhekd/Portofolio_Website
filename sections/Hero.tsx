@@ -60,7 +60,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="pt-[100px] px-5 pb-10 md:pt-20 md:px-20 md:pb-12"
+      className="pt-25 px-5 pb-10 md:pt-20 md:px-20 md:pb-12"
       style={{
         position: "relative",
         minHeight: "100vh",

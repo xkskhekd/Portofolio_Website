@@ -6,7 +6,6 @@ import SectionWrapper from "@/components/SectionWrapper";
 import ProjectCard from "@/components/ProjectCard";
 import MiniProjects from "@/components/MiniProjects";
 import { projects } from "@/data/projects";
-import { useIsMobile } from "@/hooks/useIsMobile";
 
 type Category = "electrical" | "ml" | "other";
 
@@ -39,7 +38,6 @@ const filters = [
 
 export default function Projects() {
   const [active, setActive] = useState<Category>("electrical");
-  const isMobile = useIsMobile();
 
   const filtered = projects.filter((p) => {
     if (active === "electrical") return p.category === "electrical";
@@ -52,7 +50,7 @@ export default function Projects() {
     <SectionWrapper id="projects">
       <div style={{ marginBottom: "40px" }}>
         <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
-          proyek
+          Proyek
         </p>
         <h2 style={{ fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "clamp(28px, 5vw, 40px)", fontWeight: 700, color: "#EAEAEA" }}>
           Projects
@@ -62,38 +60,30 @@ export default function Projects() {
         </p>
       </div>
 
-      {/* Filter tabs — 1 baris penuh, label dipendekin di mobile */}
-<div
-  style={{
-    display: "flex",
-    flexWrap: "nowrap",
-    gap: isMobile ? "8px" : "10px",
-    marginBottom: "40px",
-  }}
->
-  {filters.map((f) => (
-    <button
-      key={f.value}
-      onClick={() => setActive(f.value)}
-      style={{
-        fontSize: isMobile ? "13px" : "14px",
-        fontWeight: 500,
-        padding: isMobile ? "8px 14px" : "10px 20px",
-        borderRadius: "10px",
-        border: active === f.value ? `1px solid ${f.activeBorder}` : "1px solid rgba(255,255,255,0.08)",
-        background: active === f.value ? f.activeBg : "#141414",
-        color: active === f.value ? f.color : "#9CA3AF",
-        cursor: "pointer",
-        transition: "all 0.2s",
-        whiteSpace: "nowrap",
-        flex: isMobile ? "1" : "none",
-        textAlign: "center",
-      }}
-    >
-      {isMobile ? f.shortLabel : f.label}
-    </button>
-  ))}
-</div>
+            {/* Filter tabs: satu baris penuh, label dipendekkan di HP */}
+      <div className="mb-10 flex flex-nowrap gap-2 md:gap-2.5">
+        {filters.map((f) => (
+          <button
+            key={f.value}
+            onClick={() => setActive(f.value)}
+            className="flex-1 px-3.5 py-2 text-[13px] md:flex-none md:px-5 md:py-2.5 md:text-sm"
+            style={{
+              fontWeight: 500,
+              borderRadius: "10px",
+              border: active === f.value ? `1px solid ${f.activeBorder}` : "1px solid rgba(255,255,255,0.08)",
+              background: active === f.value ? f.activeBg : "#141414",
+              color: active === f.value ? f.color : "#9CA3AF",
+              cursor: "pointer",
+              transition: "all 0.2s",
+              whiteSpace: "nowrap",
+              textAlign: "center",
+            }}
+          >
+            <span className="md:hidden">{f.shortLabel}</span>
+            <span className="hidden md:inline">{f.label}</span>
+          </button>
+        ))}
+      </div>
 
       {/* Project cards */}
       <motion.div
@@ -108,9 +98,6 @@ export default function Projects() {
       {/* Mini projects list — ikut kategori aktif */}
       <MiniProjects activeCategory={active} />
 
-      <style>{`
-        .filter-scroll::-webkit-scrollbar { display: none; }
-      `}</style>
     </SectionWrapper>
   );
 }
