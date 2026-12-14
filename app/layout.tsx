@@ -15,9 +15,10 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portofolio-website-psi-sage.vercel.app"),
   title: "Fathi Annaqi — Electrical Engineer & Machine Learning Enthusiast",
   description:
-    "Portfolio Fathi Annaqi, mahasiswa Teknik Elektro Universitas Malikussaleh yang fokus di renewable energy, power system, dan machine learning. Lihat proyek-proyek dari power system, embedded systems, hingga deep learning.",
+      "Portfolio Fathi Annaqi: proyek power system, embedded systems, dan machine learning dari lulusan Teknik Elektro Universitas Malikussaleh.",
   keywords: [
     "Fathi Annaqi",
     "Electrical Engineer",
@@ -38,12 +39,14 @@ export const metadata: Metadata = {
       "Portfolio Fathi Annaqi: proyek power system, embedded systems, dan machine learning dari mahasiswa Teknik Elektro Universitas Malikussaleh.",
     type: "website",
     locale: "id_ID",
+    images: ["/images/photoss.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Fathi Annaqi — Electrical Engineer & Machine Learning Enthusiast",
     description:
       "Portfolio Fathi Annaqi: proyek power system, embedded systems, dan machine learning.",
+    images: ["/images/photoss.png"],
   },
   robots: {
     index: true,

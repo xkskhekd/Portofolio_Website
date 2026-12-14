@@ -49,7 +49,7 @@ const iconBoxStyle: React.CSSProperties = {
 };
 
 export default function Contact() {
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const isMobile = useIsMobile();
 
@@ -57,24 +57,27 @@ export default function Contact() {
     e.preventDefault();
     setStatus("sending");
 
-    const response = await fetch("https://formspree.io/f/xkoqkaqa", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: form.name,
-        email: form.email,
-        message: form.message,
-      }),
-    });
+    try {
+      const response = await fetch("https://formspree.io/f/xkoqkaqa", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(form),
+      });
 
-    if (response.ok) {
+      if (!response.ok) throw new Error("Request failed");
+
       setStatus("sent");
       setForm({ name: "", email: "", message: "" });
-    } else {
-      setStatus("idle");
-      alert("Gagal mengirim. Coba lagi.");
+      setTimeout(() => setStatus("idle"), 4000);
+    } catch {
+      setStatus("error");
     }
   };
+
+  const isLocked = status === "sending" || status === "sent";
 
   return (
     <SectionWrapper id="contact">
@@ -88,7 +91,7 @@ export default function Contact() {
       >
         <div>
           <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
-            // kontak
+            kontak
           </p>
           <h2
             style={{
@@ -115,7 +118,12 @@ export default function Contact() {
           </p>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-            <a href="https://mail.google.com/mail/?view=cm&to=fathiannaqi3@gmail.com" target="_blank" rel="noopener noreferrer" style={cardStyle}>
+            <a
+              href="https://mail.google.com/mail/?view=cm&to=fathiannaqi3@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={cardStyle}
+            >
               <div style={iconBoxStyle}>
                 <Mail size={16} color="#22C55E" />
               </div>
@@ -125,7 +133,12 @@ export default function Contact() {
               </div>
             </a>
 
-            <a href="https://www.linkedin.com/in/fathi-annaqi-205a2a222/" target="_blank" rel="noopener noreferrer" style={cardStyle}>
+            <a
+              href="https://www.linkedin.com/in/fathi-annaqi-205a2a222/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={cardStyle}
+            >
               <div style={iconBoxStyle}>
                 <Linkedin size={16} color="#22C55E" />
               </div>
@@ -135,7 +148,12 @@ export default function Contact() {
               </div>
             </a>
 
-            <a href="https://github.com/xkskhekd" target="_blank" rel="noopener noreferrer" style={cardStyle}>
+            <a
+              href="https://github.com/xkskhekd"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={cardStyle}
+            >
               <div style={iconBoxStyle}>
                 <Github size={16} color="#22C55E" />
               </div>
@@ -144,18 +162,33 @@ export default function Contact() {
                 <p style={{ fontSize: "14px", color: "#EAEAEA" }}>xkskhekd</p>
               </div>
             </a>
-            <a href="https://www.instagram.com/xkskhekd/" target="_blank" rel="noopener noreferrer" style={cardStyle}>
-                <div style={iconBoxStyle}>
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22C55E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                    <circle cx="12" cy="12" r="4"/>
-                    <circle cx="17.5" cy="6.5" r="1" fill="#22C55E" stroke="none"/>
-                    </svg>
-                </div>
-                <div>
-                    <p style={{ fontSize: "11px", color: "#6B7280", marginBottom: "2px" }}>Instagram</p>
-                    <p style={{ fontSize: "14px", color: "#EAEAEA" }}>xkskhekd</p>
-                </div>
+
+            <a
+              href="https://www.instagram.com/xkskhekd/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={cardStyle}
+            >
+              <div style={iconBoxStyle}>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#22C55E"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="#22C55E" stroke="none" />
+                </svg>
+              </div>
+              <div>
+                <p style={{ fontSize: "11px", color: "#6B7280", marginBottom: "2px" }}>Instagram</p>
+                <p style={{ fontSize: "14px", color: "#EAEAEA" }}>xkskhekd</p>
+              </div>
             </a>
           </div>
         </div>
@@ -171,8 +204,9 @@ export default function Contact() {
             style={{ display: "flex", flexDirection: "column", gap: "20px" }}
           >
             <div>
-              <label style={labelStyle}>Nama</label>
+              <label htmlFor="contact-name" style={labelStyle}>Nama</label>
               <input
+                id="contact-name"
                 type="text"
                 placeholder="Nama Anda"
                 value={form.name}
@@ -183,8 +217,9 @@ export default function Contact() {
             </div>
 
             <div>
-              <label style={labelStyle}>Email</label>
+              <label htmlFor="contact-email" style={labelStyle}>Email</label>
               <input
+                id="contact-email"
                 type="email"
                 placeholder="email@domain.com"
                 value={form.email}
@@ -195,8 +230,9 @@ export default function Contact() {
             </div>
 
             <div>
-              <label style={labelStyle}>Pesan</label>
+              <label htmlFor="contact-message" style={labelStyle}>Pesan</label>
               <textarea
+                id="contact-message"
                 placeholder="Ceritakan proyek atau apapun yang ingin Anda bahas..."
                 value={form.message}
                 required
@@ -208,7 +244,7 @@ export default function Contact() {
 
             <button
               type="submit"
-              disabled={status !== "idle"}
+              disabled={isLocked}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -222,16 +258,23 @@ export default function Contact() {
                 padding: "14px 24px",
                 borderRadius: "10px",
                 border: "none",
-                cursor: status !== "idle" ? "not-allowed" : "pointer",
+                cursor: isLocked ? "not-allowed" : "pointer",
                 opacity: status === "sending" ? 0.7 : 1,
                 transition: "all 0.2s",
               }}
             >
               <Send size={16} />
-              {status === "idle" && "Kirim Pesan"}
+              {(status === "idle" || status === "error") && "Kirim Pesan"}
               {status === "sending" && "Mengirim..."}
               {status === "sent" && "✓ Terkirim!"}
             </button>
+
+            {status === "error" && (
+              <p role="alert" style={{ fontSize: "13px", color: "#F87171" }}>
+                Pesan gagal terkirim. Periksa koneksi Anda lalu coba lagi, atau
+                hubungi lewat email di samping.
+              </p>
+            )}
           </form>
         </motion.div>
       </div>

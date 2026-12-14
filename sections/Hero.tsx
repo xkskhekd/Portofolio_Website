@@ -33,8 +33,10 @@ export default function Hero() {
       }} />
       <Image
         src="/images/photoss.png"
-        alt="Profile Photo"
+        alt="Foto Fathi Annaqi"
         fill
+        priority
+        sizes="280px"
         style={{ objectFit: "cover", objectPosition: "top", borderRadius: "24px", filter: "grayscale(20%)" }}
       />
       <div style={{
@@ -143,23 +145,31 @@ export default function Hero() {
           {/* Foto muncul di sini khusus mobile — setelah headline, sebelum bio */}
           {isMobile && PhotoBlock}
 
-          <motion.p
+          {/* Bio */}
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.7 }}
             style={{
-              fontSize: "12px", color: "#9CA3AF", maxWidth: "480px",
-              lineHeight: 1.8, marginBottom: "32px", marginTop: "20px",
+              maxWidth: "520px",
+              marginTop: "20px",
+              marginBottom: "32px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "12px",
             }}
           >
-            Saya suka membangun sistem yang benar-benar bekerja dari panel listrik
-            sampai model prediksi.
-            
-            Sedang menyelesaikan studi Teknik Elektro sambil
-            aktif di dunia AI dan embedded systems.
-            <br />
-            Dan ini merupakan portofolio saya sebagai Electrical Engineer Student & Machine Learning enthusiast.
-          </motion.p>
+            <p style={{ fontSize: "15px", color: "#9CA3AF", lineHeight: 1.75 }}>
+              Saya suka membangun sistem yang benar-benar bekerja, dari panel
+              listrik sampai model prediksi.
+            </p>
+            <p style={{ fontSize: "15px", color: "#9CA3AF", lineHeight: 1.75 }}>
+              Lulusan Teknik Elektro yang aktif di dunia AI dan embedded systems.
+            </p>
+            <p style={{ fontSize: "14px", color: "#6B7280", lineHeight: 1.75 }}>
+              Ini portofolio saya sebagai Electrical Engineer &amp; Machine Learning enthusiast.
+            </p>
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -191,14 +201,17 @@ export default function Hero() {
               <Download size={15} />
               Download CV
             </a>
-            <a href="#projects" onClick={(e) => {
+            <a
+              href="#projects"
+              onClick={(e) => {
                 e.preventDefault();
                 document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
               }}
               style={{
                 display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "14px",
                 color: "#6B7280", textDecoration: "none", padding: "10px 4px", cursor: "pointer",
-              }}>
+              }}
+            >
               Lihat proyek saya
               <ArrowDown size={14} />
             </a>

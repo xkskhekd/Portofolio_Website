@@ -20,7 +20,7 @@ const experiences = [
   },
   {
     type: "electrical",
-    role: "Electrical Engineer Laboratory Assistant",
+    role: "Koordinator Asisten Lab Teknik Elektro",
     company: "Universitas Malikussaleh",
     period: "Maret 2025 — Juni 2026",
     location: "Lhokseumawe, Indonesia",
@@ -110,7 +110,7 @@ export default function Experience() {
       {/* Header */}
       <div style={{ marginBottom: "48px" }}>
         <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
-          // pengalaman
+          pengalaman
         </p>
         <h2
           style={{

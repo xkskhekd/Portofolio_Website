@@ -21,19 +21,48 @@ const categoryConfig: Record<string, { color: string }> = {
 export default function ProjectLinks({ projectUrl, category, otherProjects }: Props) {
   const isMobile = useIsMobile();
 
+  // Sembunyikan tombol kalau link masih placeholder
+  const isPlaceholder = /your-link-here|your-repo-here|github\.com\/username\//.test(projectUrl);
+  const hasLink = Boolean(projectUrl) && !isPlaceholder;
+
   return (
     <>
-      <div style={{ marginBottom: "64px" }}>
-        <a href={projectUrl} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "10px", background: "#141414", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "10px", padding: "14px 24px", textDecoration: "none", flexWrap: "wrap" }} onMouseEnter={(e) => { e.currentTarget.style.borderColor = "rgba(34,197,94,0.4)"; e.currentTarget.style.background = "rgba(34,197,94,0.05)"; }} onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; e.currentTarget.style.background = "#141414"; }}>
-          <ExternalLink size={16} color="#22C55E" />
-          <span style={{ fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "14px", fontWeight: 600, color: "#22C55E" }}>
-            Behind The Build
-          </span>
-          <span style={{ fontSize: "12px", color: "#6B7280", marginLeft: "4px" }}>
-            {category === "electrical" ? "— Lihat file proyek" : "— Lihat source code"}
-          </span>
-        </a>
-      </div>
+      {hasLink && (
+        <div style={{ marginBottom: "64px" }}>
+          <a
+            href={projectUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "10px",
+              background: "#141414",
+              border: "1px solid rgba(255,255,255,0.1)",
+              borderRadius: "10px",
+              padding: "14px 24px",
+              textDecoration: "none",
+              flexWrap: "wrap",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = "rgba(34,197,94,0.4)";
+              e.currentTarget.style.background = "rgba(34,197,94,0.05)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
+              e.currentTarget.style.background = "#141414";
+            }}
+          >
+            <ExternalLink size={16} color="#22C55E" />
+            <span style={{ fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "14px", fontWeight: 600, color: "#22C55E" }}>
+              Behind The Build
+            </span>
+            <span style={{ fontSize: "12px", color: "#6B7280", marginLeft: "4px" }}>
+              {category === "electrical" ? "— Lihat file proyek" : "— Lihat source code"}
+            </span>
+          </a>
+        </div>
+      )}
 
       <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
         <div style={{ padding: isMobile ? "40px 0 48px" : "48px 0 64px" }}>
@@ -42,11 +71,30 @@ export default function ProjectLinks({ projectUrl, category, otherProjects }: Pr
           </p>
           <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)", gap: "16px" }}>
             {otherProjects.map((p) => {
-              const c = categoryConfig[p.category];
+              const c = categoryConfig[p.category] ?? { color: "#9CA3AF" };
               return (
-                <Link key={p.slug} href={`/projects/${p.slug}`} style={{ display: "block", background: "#141414", border: "1px solid rgba(255,255,255,0.07)", borderRadius: "10px", overflow: "hidden", textDecoration: "none" }} onMouseEnter={(e) => { e.currentTarget.style.borderColor = "rgba(34,197,94,0.25)"; }} onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)"; }}>
+                <Link
+                  key={p.slug}
+                  href={`/projects/${p.slug}`}
+                  style={{
+                    display: "block",
+                    background: "#141414",
+                    border: "1px solid rgba(255,255,255,0.07)",
+                    borderRadius: "10px",
+                    overflow: "hidden",
+                    textDecoration: "none",
+                  }}
+                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = "rgba(34,197,94,0.25)"; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)"; }}
+                >
                   <div style={{ position: "relative", width: "100%", height: isMobile ? "160px" : "120px" }}>
-                    <Image src={p.images[0]} alt={p.title} fill style={{ objectFit: "cover" }} />
+                    <Image
+                      src={p.images[0]}
+                      alt={p.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 450px"
+                      style={{ objectFit: "cover" }}
+                    />
                     <div style={{ position: "absolute", inset: 0, background: "rgba(11,11,11,0.4)" }} />
                   </div>
                   <div style={{ padding: "12px" }}>

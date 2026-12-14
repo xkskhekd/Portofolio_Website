@@ -1,16 +1,71 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { projects } from "@/data/projects";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
+import { projects } from "@/data/projects";
 import ProjectLinks from "@/components/ProjectLinks";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
+const categoryConfig: Record<string, { color: string; bg: string; border: string }> = {
+  electrical: { color: "#FACC15", bg: "rgba(250,204,21,0.08)", border: "rgba(250,204,21,0.25)" },
+  ml: { color: "#60A5FA", bg: "rgba(96,165,250,0.08)", border: "rgba(96,165,250,0.25)" },
+  other: { color: "#C084FC", bg: "rgba(192,132,252,0.08)", border: "rgba(192,132,252,0.25)" },
+};
+
+const fallbackCat = {
+  color: "#9CA3AF",
+  bg: "rgba(156,163,175,0.08)",
+  border: "rgba(156,163,175,0.25)",
+};
+
+const isPlaceholderImage = (src: string) => src.includes("NOT_YET");
+
 export async function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) return {};
+
+  return {
+    title: `${project.title} — Fathi Annaqi`,
+    description: project.overview,
+    openGraph: {
+      title: project.title,
+      description: project.overview,
+      type: "article",
+      images: isPlaceholderImage(project.images[0]) ? [] : [project.images[0]],
+    },
+  };
+}
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div style={{ marginBottom: "48px" }}>
+      <h2
+        style={{
+          fontFamily: "var(--font-space-grotesk), sans-serif",
+          fontSize: "clamp(19px, 3vw, 22px)",
+          fontWeight: 700,
+          color: "#EAEAEA",
+          marginBottom: "16px",
+          paddingBottom: "12px",
+          borderBottom: "1px solid rgba(255,255,255,0.07)",
+        }}
+      >
+        {title}
+      </h2>
+      <p style={{ fontSize: "clamp(14px, 2vw, 16px)", color: "#9CA3AF", lineHeight: 1.85 }}>
+        {children}
+      </p>
+    </div>
+  );
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -18,16 +73,13 @@ export default async function ProjectPage({ params }: Props) {
   const project = projects.find((p) => p.slug === slug);
   if (!project) notFound();
 
-  const categoryConfig: Record<string, { color: string; bg: string; border: string }> = {
-    electrical: { color: "#FACC15", bg: "rgba(250,204,21,0.08)", border: "rgba(250,204,21,0.25)" },
-    ml: { color: "#60A5FA", bg: "rgba(96,165,250,0.08)", border: "rgba(96,165,250,0.25)" },
-    other: { color: "#C084FC", bg: "rgba(192,132,252,0.08)", border: "rgba(192,132,252,0.25)" },
-  };
-
-  const cat = categoryConfig[project.category];
+  const cat = categoryConfig[project.category] ?? fallbackCat;
   const otherProjects = projects
-  .filter((p) => p.slug !== slug && p.category === project.category)
-  .slice(0, 2);
+    .filter((p) => p.slug !== slug && p.category === project.category)
+    .slice(0, 2);
+
+  const [heroImage, detailImage, resultImage] = project.images;
+  const heroIsPlaceholder = isPlaceholderImage(heroImage);
 
   return (
     <div style={{ minHeight: "100vh", background: "#0B0B0B", color: "#EAEAEA" }}>
@@ -66,8 +118,8 @@ export default async function ProjectPage({ params }: Props) {
         </p>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "40px" }}>
-          {project.tech.map((t) => (
-            <span key={t} style={{ fontSize: "11px", fontFamily: "monospace", color: "#9CA3AF", background: "#141414", border: "1px solid rgba(255,255,255,0.07)", padding: "4px 10px", borderRadius: "4px" }}>
+          {project.tech.map((t, i) => (
+            <span key={`${t}-${i}`} style={{ fontSize: "11px", fontFamily: "monospace", color: "#9CA3AF", background: "#141414", border: "1px solid rgba(255,255,255,0.07)", padding: "4px 10px", borderRadius: "4px" }}>
               {t}
             </span>
           ))}
@@ -77,13 +129,24 @@ export default async function ProjectPage({ params }: Props) {
       {/* Hero image */}
       <div style={{ maxWidth: "900px", margin: "0 auto", padding: "0 20px 40px" }}>
         <div style={{ position: "relative", width: "100%", height: "clamp(220px, 55vw, 480px)", borderRadius: "12px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.07)" }}>
-          <Image src={project.images[0]} alt={project.title} fill style={{ objectFit: "cover" }} />
-          <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(11,11,11,0.6) 0%, transparent 50%)" }} />
-          <div style={{ position: "absolute", bottom: "16px", left: "16px" }}>
-            <span style={{ fontSize: "11px", color: "rgba(255,255,255,0.5)", fontFamily: "monospace" }}>
-              Fig. 1 — {project.title}
-            </span>
-          </div>
+          <Image
+            src={heroImage}
+            alt={heroIsPlaceholder ? "Dokumentasi belum tersedia" : project.title}
+            fill
+            priority
+            sizes="(max-width: 900px) 100vw, 900px"
+            style={{ objectFit: "cover" }}
+          />
+          {!heroIsPlaceholder && (
+            <>
+              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(11,11,11,0.6) 0%, transparent 50%)" }} />
+              <div style={{ position: "absolute", bottom: "16px", left: "16px" }}>
+                <span style={{ fontSize: "11px", color: "rgba(255,255,255,0.5)", fontFamily: "monospace" }}>
+                  Fig. 1 — {project.title}
+                </span>
+              </div>
+            </>
+          )}
         </div>
       </div>
 
@@ -98,65 +161,50 @@ export default async function ProjectPage({ params }: Props) {
       {/* Article body */}
       <div style={{ maxWidth: "900px", margin: "0 auto", padding: "0 20px" }}>
 
-        <div style={{ marginBottom: "48px" }}>
-          <h2 style={{ fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "clamp(19px, 3vw, 22px)", fontWeight: 700, color: "#EAEAEA", marginBottom: "16px", paddingBottom: "12px", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>Overview</h2>
-          <p style={{ fontSize: "clamp(14px, 2vw, 16px)", color: "#9CA3AF", lineHeight: 1.85 }}>{project.overview}</p>
-        </div>
+        <Section title="Overview">{project.overview}</Section>
 
-        {/* Inline image 1 */}
-        <div style={{ marginBottom: "48px" }}>
-          <div style={{
-            borderRadius: "8px",
-            overflow: "hidden",
-            border: "1px solid rgba(255,255,255,0.07)",
-            background: "#0B0B0B",
-            display: "flex",
-            justifyContent: "center",
-          }}>
-            <img
-              src={project.images[1]}
-              alt={`${project.title} detail`}
-              style={{
-                maxWidth: "100%",
-                height: "auto",
-                display: "block",
-              }}
-            />
+        {/* Inline image 1 — hanya tampil kalau gambar kedua ada */}
+        {detailImage && !isPlaceholderImage(detailImage) && (
+          <div style={{ marginBottom: "48px" }}>
+            <div style={{ borderRadius: "8px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.07)", background: "#0B0B0B", display: "flex", justifyContent: "center" }}>
+              <Image
+                src={detailImage}
+                alt={`${project.title} — detail implementasi`}
+                width={0}
+                height={0}
+                sizes="(max-width: 900px) 100vw, 900px"
+                style={{ width: "100%", height: "auto", display: "block" }}
+              />
+            </div>
+            <p style={{ fontSize: "12px", color: "#6B7280", marginTop: "10px", fontFamily: "monospace", textAlign: "center" }}>
+              Fig. 2 — Detail implementasi {project.title}
+            </p>
           </div>
-          <p style={{ fontSize: "12px", color: "#6B7280", marginTop: "10px", fontFamily: "monospace", textAlign: "center" }}>
-            Fig. 2 — Detail implementasi {project.title}
-          </p>
-        </div>
+        )}
 
-        <div style={{ marginBottom: "48px" }}>
-          <h2 style={{ fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "clamp(19px, 3vw, 22px)", fontWeight: 700, color: "#EAEAEA", marginBottom: "16px", paddingBottom: "12px", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>Problem</h2>
-          <p style={{ fontSize: "clamp(14px, 2vw, 16px)", color: "#9CA3AF", lineHeight: 1.85 }}>{project.problem}</p>
-        </div>
+        <Section title="Problem">{project.problem}</Section>
+        <Section title="Approach">{project.approach}</Section>
+        <Section title="Implementasi">{project.implementation}</Section>
 
-        <div style={{ marginBottom: "48px" }}>
-          <h2 style={{ fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "clamp(19px, 3vw, 22px)", fontWeight: 700, color: "#EAEAEA", marginBottom: "16px", paddingBottom: "12px", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>Approach</h2>
-          <p style={{ fontSize: "clamp(14px, 2vw, 16px)", color: "#9CA3AF", lineHeight: 1.85 }}>{project.approach}</p>
-        </div>
-
-        <div style={{ marginBottom: "48px" }}>
-          <h2 style={{ fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "clamp(19px, 3vw, 22px)", fontWeight: 700, color: "#EAEAEA", marginBottom: "16px", paddingBottom: "12px", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>Implementasi</h2>
-          <p style={{ fontSize: "clamp(14px, 2vw, 16px)", color: "#9CA3AF", lineHeight: 1.85 }}>{project.implementation}</p>
-        </div>
-
-        {/* Inline image 2 */}
-        <div style={{ marginBottom: "48px" }}>
-          <div style={{ position: "relative", width: "100%", height: "clamp(200px, 45vw, 340px)", borderRadius: "8px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.07)" }}>
-            <Image src={project.images[2]} alt={`${project.title} hasil`} fill style={{ objectFit: "cover" }} />
+        {/* Inline image 2 — hanya tampil kalau gambar ketiga ada */}
+        {resultImage && !isPlaceholderImage(resultImage) && (
+          <div style={{ marginBottom: "48px" }}>
+            <div style={{ position: "relative", width: "100%", height: "clamp(200px, 45vw, 340px)", borderRadius: "8px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.07)" }}>
+              <Image
+                src={resultImage}
+                alt={`${project.title} — hasil akhir`}
+                fill
+                sizes="(max-width: 900px) 100vw, 900px"
+                style={{ objectFit: "cover" }}
+              />
+            </div>
+            <p style={{ fontSize: "12px", color: "#6B7280", marginTop: "10px", fontFamily: "monospace", textAlign: "center" }}>
+              Fig. 3 — Hasil akhir {project.title}
+            </p>
           </div>
-          <p style={{ fontSize: "12px", color: "#6B7280", marginTop: "10px", fontFamily: "monospace", textAlign: "center" }}>
-            Fig. 3 — Hasil akhir {project.title}
-          </p>
-        </div>
+        )}
 
-        <div style={{ marginBottom: "48px" }}>
-          <h2 style={{ fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "clamp(19px, 3vw, 22px)", fontWeight: 700, color: "#EAEAEA", marginBottom: "16px", paddingBottom: "12px", borderBottom: "1px solid rgba(255,255,255,0.07)" }}>Outcome</h2>
-          <p style={{ fontSize: "clamp(14px, 2vw, 16px)", color: "#9CA3AF", lineHeight: 1.85 }}>{project.outcome}</p>
-        </div>
+        <Section title="Outcome">{project.outcome}</Section>
 
         <ProjectLinks
           projectUrl={project.projectUrl}

@@ -11,8 +11,14 @@ const categoryStyles: Record<string, { color: string; bg: string; border: string
   other:      { color: "#C084FC", bg: "rgba(192,132,252,0.08)", border: "rgba(192,132,252,0.25)" },
 };
 
+const fallbackCategory = {
+  color: "#9CA3AF",
+  bg: "rgba(156,163,175,0.08)",
+  border: "rgba(156,163,175,0.25)",
+};
+
 export default function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const cat = categoryStyles[project.category];
+  const cat = categoryStyles[project.category] ?? fallbackCategory;
 
   return (
     <motion.div
@@ -54,6 +60,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
             src={project.images[0]}
             alt={project.title}
             fill
+            sizes="(max-width: 768px) 100vw, 340px"
             className="card-img"
             style={{
               objectFit: "cover",
@@ -94,6 +101,10 @@ export default function ProjectCard({ project, index }: { project: Project; inde
             color: "#EAEAEA",
             lineHeight: 1.35,
             marginBottom: "10px",
+            display: "-webkit-box",
+            WebkitLineClamp: 3,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
           }}>
             {project.title}
           </h3>

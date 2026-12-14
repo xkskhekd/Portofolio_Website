@@ -52,7 +52,7 @@ export default function Projects() {
     <SectionWrapper id="projects">
       <div style={{ marginBottom: "40px" }}>
         <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
-          // proyek
+          proyek
         </p>
         <h2 style={{ fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "clamp(28px, 5vw, 40px)", fontWeight: 700, color: "#EAEAEA" }}>
           Projects
