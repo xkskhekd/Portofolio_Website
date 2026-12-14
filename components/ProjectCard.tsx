@@ -4,21 +4,10 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import type { Project } from "@/data/projects";
-
-const categoryStyles: Record<string, { color: string; bg: string; border: string }> = {
-  electrical: { color: "#FACC15", bg: "rgba(250,204,21,0.08)", border: "rgba(250,204,21,0.25)" },
-  ml:         { color: "#60A5FA", bg: "rgba(96,165,250,0.08)",  border: "rgba(96,165,250,0.25)"  },
-  other:      { color: "#C084FC", bg: "rgba(192,132,252,0.08)", border: "rgba(192,132,252,0.25)" },
-};
-
-const fallbackCategory = {
-  color: "#9CA3AF",
-  bg: "rgba(156,163,175,0.08)",
-  border: "rgba(156,163,175,0.25)",
-};
+import { getCategory } from "@/lib/categories";
 
 export default function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const cat = categoryStyles[project.category] ?? fallbackCategory;
+  const cat = getCategory(project.category);
 
   return (
     <motion.div
@@ -36,30 +25,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
       <Link
         href={`/projects/${project.slug}`}
         tabIndex={project.hidden ? -1 : undefined}
-        style={{
-          display: "block",
-          background: "#141414",
-          border: "1px solid rgba(255,255,255,0.07)",
-          borderRadius: "16px",
-          overflow: "hidden",
-          textDecoration: "none",
-          cursor: "pointer",
-          transition: "border-color 0.3s, transform 0.3s, box-shadow 0.3s",
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.borderColor = "rgba(34,197,94,0.35)";
-          e.currentTarget.style.transform = "translateY(-4px)";
-          e.currentTarget.style.boxShadow = "0 12px 40px rgba(0,0,0,0.4)";
-          const img = e.currentTarget.querySelector(".card-img") as HTMLElement;
-          if (img) img.style.transform = "scale(1.05)";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)";
-          e.currentTarget.style.transform = "translateY(0)";
-          e.currentTarget.style.boxShadow = "none";
-          const img = e.currentTarget.querySelector(".card-img") as HTMLElement;
-          if (img) img.style.transform = "scale(1)";
-        }}
+        className="group block overflow-hidden rounded-2xl border border-white/[0.07] bg-surface no-underline transition duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)]"
       >
         {/* Thumbnail */}
         <div style={{ position: "relative", width: "100%", height: "140px", overflow: "hidden" }}>
@@ -68,11 +34,8 @@ export default function ProjectCard({ project, index }: { project: Project; inde
             alt={project.title}
             fill
             sizes="(max-width: 768px) 100vw, 340px"
-            className="card-img"
-            style={{
-              objectFit: "cover",
-              transition: "transform 0.4s ease",
-            }}
+            className="transition-transform duration-400 group-hover:scale-105"
+            style={{ objectFit: "cover" }}
           />
           {/* Overlay gradient */}
           <div style={{
@@ -87,7 +50,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
               fontWeight: 600,
               color: cat.color,
               background: "rgba(11,11,11,0.75)",
-              border: `1px solid ${cat.border}`,
+              border: `1px solid ${cat.badgeBorder}`,
               borderRadius: "999px",
               padding: "3px 10px",
               backdropFilter: "blur(6px)",

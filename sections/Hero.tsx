@@ -164,7 +164,7 @@ export default function Hero() {
               listrik sampai model prediksi.
             </p>
             <p style={{ fontSize: "15px", color: "#9CA3AF", lineHeight: 1.75 }}>
-              Calon lulusan Teknik Elektro yang aktif di dunia AI dan embedded
+              Lulusan Teknik Elektro yang aktif di dunia AI dan embedded
               systems.
             </p>
             <p style={{ fontSize: "14px", color: "#6B7280", lineHeight: 1.75 }}>

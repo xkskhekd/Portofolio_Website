@@ -35,35 +35,35 @@ const paragraphs = [
 export default function About() {
   return (
     <SectionWrapper id="about">
-      <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 md:gap-16">
-        {/* Left */}
-        <div>
-          <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
-            Tentang
-          </p>
-          <h2
-            style={{
-              fontFamily: "var(--font-space-grotesk), sans-serif",
-              fontSize: "clamp(28px, 5vw, 40px)",
-              fontWeight: 700,
-              color: "#EAEAEA",
-              marginBottom: "24px",
-            }}
-          >
-            About Me
-          </h2>
+      {/* Header: membentang di atas kedua kolom */}
+      <div style={{ marginBottom: "24px" }}>
+        <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
+          /Tentang
+        </p>
+        <h2
+          style={{
+            fontFamily: "var(--font-space-grotesk), sans-serif",
+            fontSize: "clamp(28px, 5vw, 40px)",
+            fontWeight: 700,
+            color: "#EAEAEA",
+          }}
+        >
+          About Me
+        </h2>
+      </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-            {paragraphs.map((text, i) => (
-              <p key={i} style={{ fontSize: "15px", color: "#9CA3AF", lineHeight: 1.75 }}>
-                {text}
-              </p>
-            ))}
-          </div>
+      <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 md:gap-16">
+        {/* Kiri: paragraf */}
+        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+          {paragraphs.map((text, i) => (
+            <p key={i} style={{ fontSize: "15px", color: "#9CA3AF", lineHeight: 1.75 }}>
+              {text}
+            </p>
+          ))}
         </div>
 
-        {/* Right: Skills */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "32px" }}>
+        {/* Kanan: skill (md:pt-1 menyelaraskan baris teks dengan paragraf di kiri) */}
+        <div className="flex flex-col gap-8 md:pt-1">
           {Object.entries(skills).map(([category, items], i) => (
             <motion.div
               key={category}

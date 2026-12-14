@@ -5,21 +5,10 @@ import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import { projects } from "@/data/projects";
 import ProjectLinks from "@/components/ProjectLinks";
+import { getCategory } from "@/lib/categories";
 
 type Props = {
   params: Promise<{ slug: string }>;
-};
-
-const categoryConfig: Record<string, { color: string; bg: string; border: string }> = {
-  electrical: { color: "#FACC15", bg: "rgba(250,204,21,0.08)", border: "rgba(250,204,21,0.25)" },
-  ml: { color: "#60A5FA", bg: "rgba(96,165,250,0.08)", border: "rgba(96,165,250,0.25)" },
-  other: { color: "#C084FC", bg: "rgba(192,132,252,0.08)", border: "rgba(192,132,252,0.25)" },
-};
-
-const fallbackCat = {
-  color: "#9CA3AF",
-  bg: "rgba(156,163,175,0.08)",
-  border: "rgba(156,163,175,0.25)",
 };
 
 const isPlaceholderImage = (src: string) => src.includes("NOT_YET");
@@ -73,7 +62,7 @@ export default async function ProjectPage({ params }: Props) {
   const project = projects.find((p) => p.slug === slug);
   if (!project || project.hidden) notFound();
 
-  const cat = categoryConfig[project.category] ?? fallbackCat;
+  const cat = getCategory(project.category);
   const otherProjects = projects
     .filter((p) => p.slug !== slug && p.category === project.category && !p.hidden)
     .slice(0, 2);
@@ -100,7 +89,7 @@ export default async function ProjectPage({ params }: Props) {
       {/* Article header */}
       <div style={{ maxWidth: "900px", margin: "0 auto", padding: "40px 20px 0" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px", flexWrap: "wrap" }}>
-          <span style={{ fontSize: "11px", fontWeight: 600, color: cat.color, background: cat.bg, border: `1px solid ${cat.border}`, borderRadius: "4px", padding: "3px 10px", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+          <span style={{ fontSize: "11px", fontWeight: 600, color: cat.color, background: cat.badgeBg, border: `1px solid ${cat.badgeBorder}`, borderRadius: "4px", padding: "3px 10px", letterSpacing: "0.08em", textTransform: "uppercase" }}>
             {project.categoryLabel}
           </span>
           <span style={{ color: "rgba(255,255,255,0.15)", fontSize: "12px" }}>|</span>

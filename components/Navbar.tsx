@@ -74,9 +74,7 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => { e.preventDefault(); handleNavClick(item.href); }}
-                style={{ fontSize: "14px", color: "#9CA3AF", textDecoration: "none", cursor: "pointer" }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = "#22C55E"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = "#9CA3AF"; }}
+                className="cursor-pointer text-sm text-text-dim no-underline transition-colors hover:text-accent"
               >
                 {item.label}
               </a>

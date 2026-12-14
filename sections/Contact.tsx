@@ -79,22 +79,26 @@ export default function Contact() {
 
   return (
     <SectionWrapper id="contact">
-        <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-2 md:gap-20">
+      {/* Header: membentang di atas kedua kolom */}
+      <div style={{ marginBottom: "16px" }}>
+        <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
+          /Kontak
+        </p>
+        <h2
+          style={{
+            fontFamily: "var(--font-space-grotesk), sans-serif",
+            fontSize: "clamp(28px, 5vw, 40px)",
+            fontWeight: 700,
+            color: "#EAEAEA",
+          }}
+        >
+          Mari Berkolaborasi
+        </h2>
+      </div>
+
+      <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-2 md:gap-20">
+        {/* Kiri: paragraf + kartu kontak */}
         <div>
-          <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
-            Kontak
-          </p>
-          <h2
-            style={{
-              fontFamily: "var(--font-space-grotesk), sans-serif",
-              fontSize: "clamp(28px, 5vw, 40px)",
-              fontWeight: 700,
-              color: "#EAEAEA",
-              marginBottom: "16px",
-            }}
-          >
-            Mari Berkolaborasi
-          </h2>
           <p
             style={{
               fontSize: "15px",
@@ -184,7 +188,9 @@ export default function Contact() {
           </div>
         </div>
 
+        {/* Kanan: form (md:pt-1 menyelaraskan label "Nama" dengan baris pertama paragraf di kiri) */}
         <motion.div
+          className="md:pt-1"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -198,6 +204,7 @@ export default function Contact() {
               <label htmlFor="contact-name" style={labelStyle}>Nama</label>
               <input
                 id="contact-name"
+                className="form-field"
                 type="text"
                 placeholder="Nama Anda"
                 value={form.name}
@@ -211,6 +218,7 @@ export default function Contact() {
               <label htmlFor="contact-email" style={labelStyle}>Email</label>
               <input
                 id="contact-email"
+                className="form-field"
                 type="email"
                 placeholder="email@domain.com"
                 value={form.email}
@@ -224,6 +232,7 @@ export default function Contact() {
               <label htmlFor="contact-message" style={labelStyle}>Pesan</label>
               <textarea
                 id="contact-message"
+                className="form-field"
                 placeholder="Ceritakan proyek atau apapun yang ingin Anda bahas..."
                 value={form.message}
                 required
