@@ -275,29 +275,28 @@ export const projects: Project[] = [
     projectUrl: "https://sigempi.com/",
     publishedAt: "2025",
   },
-    {
+  {
     slug: "catch-ball-hand-tracking-game",
-    title: "Catch Ball: Game Bounce Ball Berbasis Hand Tracking dengan Computer Vision",
+    title: "Catch Ball: Game Tangkap Bola dengan Kontrol Telunjuk Berbasis Hand Tracking",
     category: "other",
     categoryLabel: "Other Projects",
     description:
-      "Game bounce ball di mana paddle dikendalikan langsung oleh gerakan tangan pemain melalui hand tracking MediaPipe, dipadukan dengan Pygame untuk logika dan tampilan permainan. Dikembangkan sebagai tugas mata kuliah Pengolahan Citra.",
-    tech: ["Python", "MediaPipe", "Pygame", "Hand Tracking", "Computer Vision"],
+      "Game tangkap bola di mana paddle digerakkan secara real-time oleh posisi ujung jari telunjuk pemain, dibaca dari webcam menggunakan MediaPipe Hands. Dibangun dengan Python, OpenCV, dan Pygame sebagai tugas mata kuliah Pengolahan Citra.",
+    tech: ["Python", "MediaPipe", "OpenCV", "Pygame", "Hand Tracking"],
     result:
-      "Game berhasil berjalan dengan paddle yang dikendalikan oleh gerakan tangan pemain melalui hand tracking MediaPipe.",
+      "Game berjalan secara real-time dengan paddle yang mengikuti ujung jari telunjuk pemain dari webcam. Kecepatan bola meningkat setiap tangkapan sehingga tingkat kesulitan naik seiring skor.",
     overview:
-      "Menerapkan hand tracking pada game sederhana sehingga pemain mengendalikan paddle dengan gerakan tangan, sebagai penerapan konsep pengolahan citra pada aplikasi interaktif.",
+      "Menerapkan hand tracking pada game sederhana sehingga pemain mengendalikan paddle hanya dengan menggerakkan telunjuk di depan webcam, tanpa keyboard atau mouse.",
     problem:
-      "Permainan umumnya dikendalikan lewat perangkat input seperti keyboard atau mouse. Proyek ini mengeksplorasi kontrol berbasis gerakan tangan yang dibaca dari kamera sebagai penerapan nyata pengolahan citra.",
+      "Permainan umumnya dikendalikan lewat keyboard atau mouse. Proyek ini mengeksplorasi kontrol berbasis gerakan jari yang dibaca langsung dari kamera sebagai penerapan nyata pengolahan citra.",
     approach:
-      "Memakai MediaPipe untuk mendeteksi posisi tangan dari gambar kamera, lalu memetakan posisi tersebut menjadi gerakan paddle pada game yang dibangun dengan Pygame.",
+      "Setiap frame dari webcam dibaca dengan OpenCV, lalu MediaPipe Hands mendeteksi landmark tangan. Koordinat horizontal ujung telunjuk dipetakan ke lebar layar game dan menjadi posisi paddle, yang dibatasi agar tidak keluar layar. Logika permainan (jatuhnya bola, deteksi tabrakan dengan paddle, skor, dan kenaikan kecepatan) dipisah ke modul tersendiri di atas Pygame.",
     implementation:
-      "Saya membangun game dan integrasi hand tracking-nya: membaca posisi tangan dengan MediaPipe, menerjemahkannya menjadi kontrol paddle, serta membuat logika permainan bounce ball dengan Pygame.",
+      "Saya membangun game ini secara modular: deteksi tangan, logika permainan, dan konstanta dipisah ke modul masing-masing. Deteksi telunjuk memakai MediaPipe Hands, tabrakan bola dan paddle dihitung dari posisi dan radius bola, dan kecepatan bola naik 0,5 setiap tangkapan.",
     outcome:
-      "Proyek menghasilkan game interaktif yang dikendalikan oleh gerakan tangan dan menjadi latihan penerapan computer vision pada aplikasi interaktif.",
-    // Tambahkan foto atau GIF gameplay nanti
+      "Proyek menghasilkan game interaktif yang dikendalikan oleh telunjuk dan menjadi latihan menggabungkan computer vision real-time dengan logika permainan.",
     images: ["/images/projects/NOT_YET.png"],
-    projectUrl: "https://github.com/xkskhekd/your-repo-here", // ganti ke link asli
+    projectUrl: "https://github.com/xkskhekd/Catch_Ball_N-main",
     publishedAt: "2024",
   },
   {
