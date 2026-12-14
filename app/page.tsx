@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import DotNav from "@/components/DotNav";
 import Hero from "@/sections/Hero";
-import Approach from "@/sections/Approach";
 import Projects from "@/sections/Projects";
 import Experience from "@/sections/Experience";
 import About from "@/sections/About";
@@ -14,7 +13,6 @@ export default function Home() {
       <DotNav />
       <main>
         <Hero />
-        {/* <Approach /> */}
         <Projects />
         <Experience />
         <About />

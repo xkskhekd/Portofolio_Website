@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import type { Project } from "@/data/projects";
-import { useIsMobile } from "@/hooks/useIsMobile";
 
 const categoryStyles: Record<string, { color: string; bg: string; border: string }> = {
   electrical: { color: "#FACC15", bg: "rgba(250,204,21,0.08)", border: "rgba(250,204,21,0.25)" },
@@ -20,14 +19,13 @@ const fallbackCategory = {
 
 export default function ProjectCard({ project, index }: { project: Project; index: number }) {
   const cat = categoryStyles[project.category] ?? fallbackCategory;
-  const isMobile = useIsMobile();
-
-  // Di HP (1 kolom), celah kosong sebesar satu kartu akan terlihat janggal,
-  // jadi kartu tersembunyi dihilangkan total. Hapus baris ini kalau mau celahnya tetap ada di HP.
-  if (project.hidden && isMobile) return null;
 
   return (
     <motion.div
+      // Kartu tersembunyi: hilang total di HP (tanpa celah kosong),
+      // di layar 768px ke atas slotnya tetap ada tapi tidak terlihat dan tidak bisa diklik.
+      // Hapus "hidden" dari className di bawah kalau mau celahnya tetap ada juga di HP.
+      className={project.hidden ? "hidden md:block" : undefined}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}

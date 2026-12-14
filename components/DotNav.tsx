@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useIsMobile } from "@/hooks/useIsMobile";
 
 const sections = [
   { id: "hero", label: "Hero" },
@@ -13,11 +12,8 @@ const sections = [
 
 export default function DotNav() {
   const [active, setActive] = useState("hero");
-  const isMobile = useIsMobile();
 
   useEffect(() => {
-    if (isMobile) return;
-
     // Section yang melewati garis tengah layar dianggap aktif
     const observer = new IntersectionObserver(
       (entries) => {
@@ -34,21 +30,13 @@ export default function DotNav() {
     });
 
     return () => observer.disconnect();
-  }, [isMobile]);
-
-  if (isMobile) return null;
+  }, []);
 
   return (
-    <div style={{
-      position: "fixed",
-      right: "24px",
-      top: "50%",
-      transform: "translateY(-50%)",
-      zIndex: 40,
-      display: "flex",
-      flexDirection: "column",
-      gap: "12px",
-    }}>
+    // Hanya tampil di desktop (768px ke atas)
+    <div
+      className="fixed top-1/2 right-6 z-40 hidden -translate-y-1/2 flex-col gap-3 md:flex"
+    >
       {sections.map(({ id, label }) => (
         <button
           key={id}

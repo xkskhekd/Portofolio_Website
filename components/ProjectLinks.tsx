@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import type { Project } from "@/data/projects";
-import { useIsMobile } from "@/hooks/useIsMobile";
 
 type Props = {
   projectUrl: string;
@@ -19,8 +18,6 @@ const categoryConfig: Record<string, { color: string }> = {
 };
 
 export default function ProjectLinks({ projectUrl, category, otherProjects }: Props) {
-  const isMobile = useIsMobile();
-
   // Sembunyikan tombol kalau link masih placeholder
   const isPlaceholder = /your-link-here|your-repo-here|github\.com\/username\//.test(projectUrl);
   const hasLink = Boolean(projectUrl) && !isPlaceholder;
@@ -65,11 +62,11 @@ export default function ProjectLinks({ projectUrl, category, otherProjects }: Pr
       )}
 
       <div style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-        <div style={{ padding: isMobile ? "40px 0 48px" : "48px 0 64px" }}>
+        <div className="pt-10 pb-12 md:pt-12 md:pb-16">
           <p style={{ fontSize: "11px", color: "#6B7280", fontFamily: "monospace", letterSpacing: "0.1em", marginBottom: "24px" }}>
             PROYEK LAINNYA
           </p>
-          <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(2, 1fr)", gap: "16px" }}>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {otherProjects.map((p) => {
               const c = categoryConfig[p.category] ?? { color: "#9CA3AF" };
               return (
@@ -87,7 +84,7 @@ export default function ProjectLinks({ projectUrl, category, otherProjects }: Pr
                   onMouseEnter={(e) => { e.currentTarget.style.borderColor = "rgba(34,197,94,0.25)"; }}
                   onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.07)"; }}
                 >
-                  <div style={{ position: "relative", width: "100%", height: isMobile ? "160px" : "120px" }}>
+                  <div className="relative h-40 w-full md:h-30">
                     <Image
                       src={p.images[0]}
                       alt={p.title}
