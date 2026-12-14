@@ -135,7 +135,7 @@ export default async function ProjectPage({ params }: Props) {
             fill
             priority
             sizes="(max-width: 900px) 100vw, 900px"
-            style={{ objectFit: "contain", background: "#141414" }}
+            style={{ objectFit: "cover" }}
           />
           {!heroIsPlaceholder && (
             <>
