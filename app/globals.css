@@ -9,14 +9,30 @@
   --color-muted: #6B7280;
   --color-text: #EAEAEA;
   --color-text-dim: #9CA3AF;
-
-  --font-family-heading: var(--font-space-grotesk), sans-serif;
-  --font-family-body: var(--font-inter), sans-serif;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { background-color: var(--color-background); color: var(--color-text); }
+/* Font memakai "inline" karena merujuk variabel dari next/font (di layout.tsx) */
+@theme inline {
+  --font-heading: var(--font-space-grotesk), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: #0B0B0B; }

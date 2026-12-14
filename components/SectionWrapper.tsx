@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useIsMobile } from "@/hooks/useIsMobile";
 
 type Props = {
@@ -12,14 +12,15 @@ type Props = {
 
 export default function SectionWrapper({ id, children, className, style }: Props) {
   const isMobile = useIsMobile();
+  const reduceMotion = useReducedMotion();
 
   return (
     <motion.section
       id={id}
-      initial={{ opacity: 0, y: 40 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.7, ease: "easeOut" }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
       style={{
         padding: isMobile ? "56px 20px" : "96px 24px",
         ...style,

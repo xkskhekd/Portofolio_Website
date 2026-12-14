@@ -5,7 +5,6 @@ import { useIsMobile } from "@/hooks/useIsMobile";
 
 const sections = [
   { id: "hero", label: "Hero" },
-//   { id: "approach", label: "Pendekatan" },
   { id: "projects", label: "Proyek" },
   { id: "experience", label: "Pengalaman" },
   { id: "about", label: "Tentang" },
@@ -17,25 +16,25 @@ export default function DotNav() {
   const isMobile = useIsMobile();
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY + window.innerHeight / 2;
+    if (isMobile) return;
 
-      for (const { id } of sections) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const top = el.offsetTop;
-        const bottom = top + el.offsetHeight;
-        if (scrollY >= top && scrollY < bottom) {
-          setActive(id);
-          break;
+    // Section yang melewati garis tengah layar dianggap aktif
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id);
         }
-      }
-    };
+      },
+      { rootMargin: "-50% 0px -50% 0px", threshold: 0 }
+    );
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    sections.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [isMobile]);
 
   if (isMobile) return null;
 
@@ -55,6 +54,8 @@ export default function DotNav() {
           key={id}
           onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })}
           title={label}
+          aria-label={`Ke bagian ${label}`}
+          aria-current={active === id ? "true" : undefined}
           style={{
             position: "relative",
             display: "flex",
