@@ -3,13 +3,11 @@
 import { motion } from "framer-motion";
 import { Download, ArrowDown } from "lucide-react";
 import Image from "next/image";
-import { useIsMobile } from "@/hooks/useIsMobile";
 
-export default function Hero() {
-  const isMobile = useIsMobile();
-
-  const PhotoBlock = (
+function PhotoBlock({ className }: { className?: string }) {
+  return (
     <motion.div
+      className={className}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2, duration: 0.8 }}
@@ -56,17 +54,19 @@ export default function Hero() {
       </div>
     </motion.div>
   );
+}
 
+export default function Hero() {
   return (
     <section
       id="hero"
+      className="pt-[100px] px-5 pb-10 md:pt-20 md:px-20 md:pb-12"
       style={{
         position: "relative",
         minHeight: "100vh",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
-        padding: isMobile ? "100px 20px 40px" : "80px 80px 48px",
         overflow: "hidden",
       }}
     >
@@ -84,17 +84,17 @@ export default function Hero() {
         pointerEvents: "none",
       }} />
 
-      <div style={{
-        maxWidth: "1152px",
-        margin: "0 auto",
-        width: "100%",
-        display: "grid",
-        gridTemplateColumns: isMobile ? "1fr" : "1fr 340px",
-        gap: isMobile ? "0px" : "48px",
-        alignItems: "center",
-        position: "relative",
-        zIndex: 1,
-      }}>
+      <div
+        className="grid grid-cols-1 gap-0 md:grid-cols-[1fr_340px] md:gap-12"
+        style={{
+          maxWidth: "1152px",
+          margin: "0 auto",
+          width: "100%",
+          alignItems: "center",
+          position: "relative",
+          zIndex: 1,
+        }}
+      >
 
         {/* Kolom kiri */}
         <div>
@@ -142,8 +142,8 @@ export default function Hero() {
             <span style={{ color: "#22C55E" }}>Machine Learning</span>
           </motion.h1>
 
-          {/* Foto muncul di sini khusus mobile — setelah headline, sebelum bio */}
-          {isMobile && PhotoBlock}
+          {/* Foto khusus HP: setelah headline, sebelum bio */}
+          <PhotoBlock className="md:hidden" />
 
           {/* Bio */}
           <motion.div
@@ -164,10 +164,12 @@ export default function Hero() {
               listrik sampai model prediksi.
             </p>
             <p style={{ fontSize: "15px", color: "#9CA3AF", lineHeight: 1.75 }}>
-              Lulusan Teknik Elektro yang aktif di dunia AI dan embedded systems.
+              Calon lulusan Teknik Elektro yang aktif di dunia AI dan embedded
+              systems.
             </p>
             <p style={{ fontSize: "14px", color: "#6B7280", lineHeight: 1.75 }}>
-              Ini portofolio saya sebagai Electrical Engineer &amp; Machine Learning enthusiast.
+              Ini portofolio saya sebagai Electrical Engineer &amp; Machine
+              Learning enthusiast.
             </p>
           </motion.div>
 
@@ -218,29 +220,29 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Kolom kanan: foto (desktop only) */}
-        {!isMobile && PhotoBlock}
+        {/* Kolom kanan: foto khusus desktop */}
+        <PhotoBlock className="hidden md:block" />
 
       </div>
 
-      {!isMobile && (
+      {/* Indikator scroll, hanya desktop */}
+      <motion.div
+        className="hidden md:flex"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5 }}
+        style={{
+          position: "absolute", bottom: "32px", left: "50%", transform: "translateX(-50%)",
+          flexDirection: "column", alignItems: "center", gap: "8px",
+        }}
+      >
+        <span style={{ fontSize: "11px", color: "#6B7280", letterSpacing: "0.1em" }}>scroll</span>
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          style={{
-            position: "absolute", bottom: "32px", left: "50%", transform: "translateX(-50%)",
-            display: "flex", flexDirection: "column", alignItems: "center", gap: "8px",
-          }}
-        >
-          <span style={{ fontSize: "11px", color: "#6B7280", letterSpacing: "0.1em" }}>scroll</span>
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 1.5 }}
-            style={{ width: "1px", height: "32px", background: "linear-gradient(to bottom, rgba(34,197,94,0.5), transparent)" }}
-          />
-        </motion.div>
-      )}
+          animate={{ y: [0, 8, 0] }}
+          transition={{ repeat: Infinity, duration: 1.5 }}
+          style={{ width: "1px", height: "32px", background: "linear-gradient(to bottom, rgba(34,197,94,0.5), transparent)" }}
+        />
+      </motion.div>
     </section>
   );
 }

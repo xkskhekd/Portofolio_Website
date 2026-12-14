@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { useIsMobile } from "@/hooks/useIsMobile";
+import clsx from "clsx";
 
 type Props = {
   id: string;
@@ -11,7 +11,6 @@ type Props = {
 };
 
 export default function SectionWrapper({ id, children, className, style }: Props) {
-  const isMobile = useIsMobile();
   const reduceMotion = useReducedMotion();
 
   return (
@@ -21,11 +20,8 @@ export default function SectionWrapper({ id, children, className, style }: Props
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.05 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      style={{
-        padding: isMobile ? "56px 20px" : "96px 24px",
-        ...style,
-      }}
-      className={className}
+      style={style}
+      className={clsx("px-5 py-14 md:px-6 md:py-24", className)}
     >
       <div style={{ maxWidth: "1152px", margin: "0 auto" }}>{children}</div>
     </motion.section>
