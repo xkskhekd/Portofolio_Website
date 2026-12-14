@@ -166,7 +166,7 @@ export const projects: Project[] = [
     outcome:
       "Analisis per sumber data pada rentang SoC 20% hingga 90% menunjukkan LightGBM mencapai MAE 0,96% pada data lab (satu sel, kapasitas tetap 2,5887 Ah) dan 3,78% pada data NASA (20 baterai dengan kapasitas 0,902 hingga 2,035 Ah). Perbedaan ini mencerminkan variabilitas data NASA yang lebih besar. Pada pengujian di Raspberry Pi 3, LightGBM paling akurat sekaligus tercepat (inferensi 1,02 ms), dengan konsekuensi ukuran model (809 KB) dan penggunaan CPU yang lebih besar. MLPRegressor ringkas (73 KB, 3,26 ms), sedangkan Polynomial Regression paling kecil (3 KB, 4,56 ms). Penggunaan RAM ketiganya sekitar 118 hingga 131 MB, jauh di bawah kapasitas 1 GB, sehingga seluruh model layak dijalankan pada perangkat embedded.",
     // Tambahkan foto asli nanti (nama file bebas, misalnya soc-1.jpg)
-    images: ["/images/projects/NOT_YET.png"],
+    images: ["/images/projects/SoC1.png","/images/projects/SoC2.png", "/images/projects/SoC3.png"],
     projectUrl: "https://github.com/xkskhekd/your-repo-here",
     publishedAt: "2026",
   },
