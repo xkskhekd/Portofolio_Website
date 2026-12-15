@@ -30,7 +30,7 @@ function PhotoBlock({ className }: { className?: string }) {
         borderRadius: "24px", zIndex: 0,
       }} />
       <Image
-        src="/images/photoss.png"
+        src="/images/profile.png"
         alt="Foto Fathi Annaqi"
         fill
         priority
