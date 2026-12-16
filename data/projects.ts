@@ -298,10 +298,9 @@ export const projects: Project[] = [
       "Saya membangun game ini secara modular: deteksi tangan, logika permainan, dan konstanta dipisah ke modul masing-masing. Deteksi telunjuk memakai MediaPipe Hands, tabrakan bola dan paddle dihitung dari posisi dan radius bola, dan kecepatan bola naik 0,5 setiap tangkapan.",
     outcome:
       "Proyek menghasilkan game interaktif yang dikendalikan oleh telunjuk dan menjadi latihan menggabungkan computer vision real-time dengan logika permainan.",
-    images: ["/images/projects/NOT_YET.png"],
+    images: ["/images/projects/Citra1.png","/images/projects/Citra2.png", "/images/projects/Citra3.png"],
     projectUrl: "https://github.com/xkskhekd/Catch_Ball_N-main",
     publishedAt: "2024",
-    hidden: true, // hapus baris ini (atau ubah ke false) untuk memunculkan lagi
   },
   {
     slug: "web-logbook-management-system",
