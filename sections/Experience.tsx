@@ -6,9 +6,10 @@ import SectionWrapper from "@/components/SectionWrapper";
 const experiences = [
   {
     type: "programmer",
+    tag: "Bootcamp",
     role: "AI Cohort Member",
     company: "Coding Camp Powered by DBS Foundation",
-    period: "Februari 2026 — Agustus 2026",
+    period: "Februari 2026 - Agustus 2026",
     location: "Remote, Indonesia",
     points: [
       "Berperan sebagai AI Engineer dan Project Manager dalam tim capstone 6 orang, mengembangkan Mirage: sistem prediksi mood berbasis CNN .",
@@ -19,9 +20,24 @@ const experiences = [
   },
   {
     type: "electrical",
+    tag: "Organisasi",
+    role: "Anggota Bidang Divisi Riset & Pendidikan",
+    company: "Himpunan Mahasiswa Teknik Elektro (HIMATRO) Universitas Malikussaleh",
+    period: "2025 — 2026",
+    location: "Lhokseumawe, Indonesia",
+    points: [
+      "Merancang dan menyampaikan modul pelatihan Arduino Uno untuk angkatan 2024 guna memperkuat pemahaman dasar embedded system.",
+      "Menyelenggarakan 2 seminar teknis: “Bedah Buku: Transformasi Energi” dan “Eksplorasi Potensi Panel Surya Sebagai Solusi Energi Terbarukan di Aceh.”",
+      "Mengoordinasikan keikutsertaan tim dalam 4 kompetisi: StatExplore 25 (Big Data), LKTM BKS PTN Wilayah Barat (Penelitian & Pengabdian Masyarakat), GEMASTIK (IoT & Embedded System), dan i3EC’26 (Inovasi & Kewirausahaan).",
+      "Menjadi panitia Fakultas Teknik Open House, pameran capaian dan peralatan tiap jurusan bagi mahasiswa baru angkatan 2025.",
+    ],
+  },
+  {
+    type: "electrical",
+    tag: "Asisten Lab",
     role: "Koordinator Asisten Lab Teknik Elektro",
     company: "Universitas Malikussaleh",
-    period: "Maret 2025 — Juni 2026",
+    period: "Maret 2025 - Juni 2026",
     location: "Lhokseumawe, Indonesia",
     points: [
       "Menjadi instruktur di 6 laboratorium teknik listrik, mendukung praktikum mahasiswa semester 2–7.",
@@ -32,9 +48,10 @@ const experiences = [
   },
   {
     type: "programmer",
+    tag: "Riset & Pengabdian",
     role: "Technical Lead - (AR & Web)",
     company: "Direktorat Jenderal Pendidikan Tinggi, Riset, dan Teknologi",
-    period: "April 2025 — November 2025",
+    period: "April 2025 - November 2025",
     location: "Hybrid, Indonesia",
     points: [
       "Memimpin bidang teknikal dalam proyek PKM-PM, menangani arsitektur sistem, implementasi, hingga deployment solusi AR dan web.",
@@ -45,9 +62,10 @@ const experiences = [
   },
   {
     type: "programmer",
+    tag: "Unit Kampus",
     role: "Programmer Division",
     company: "UPT. BKK Universitas Malikussaleh",
-    period: "Maret 2025 — Juli 2025",
+    period: "Maret 2025 - Juli 2025",
     location: "Lhokseumawe, Indonesia",
     points: [
       "Mengembangkan sistem logbook magang berbasis web untuk mencatat aktivitas mingguan bagi ±40 pengguna aktif.",
@@ -58,9 +76,10 @@ const experiences = [
   },
   {
     type: "electrical",
+    tag: "Magang Industri",
     role: "Electrical Engineering Intern",
     company: "PT. Industri Nabati Lestari",
-    period: "Januari 2025 — Februari 2025",
+    period: "Januari 2025 - Februari 2025",
     location: "Simalungun, Indonesia",
     points: [
       "Melaksanakan maintenance kelistrikan industri melalui rotasi tim electrical, mechanical, dan utility untuk menjaga keandalan produksi.",
@@ -71,9 +90,10 @@ const experiences = [
   },
   {
     type: "programmer",
+    tag: "Magang Industri",
     role: "Information Technology Intern",
     company: "PT.Industri Nabati Lestari",
-    period: "Juli 2021 — Oktober 2021",
+    period: "Juli 2021 - Oktober 2021",
     location: "Simalungun, Indonesia",
     points: [
       "Memberikan dukungan IT harian untuk troubleshooting hardware, Windows, software kantor, printer, CCTV, dan jaringan dasar",
@@ -82,6 +102,7 @@ const experiences = [
       "Mengembangkan prototype sistem absensi berbasis web dengan Laravel, Bootstrap, dan MySQL untuk pembelajaran sistem internal.",
     ],
   },
+
 ];
 
 const typeConfig = {
@@ -188,32 +209,33 @@ export default function Experience() {
                 >
                   {/* Card header */}
                   <div className="mb-2 flex flex-col flex-wrap justify-between gap-2 md:flex-row">
-                    <div>
-                      {/* Type badge */}
-                      <span style={{
-                        fontSize: "11px",
-                        fontWeight: 500,
-                        color: cfg.color,
-                        background: cfg.bg,
-                        border: `1px solid ${cfg.border}`,
-                        borderRadius: "999px",
-                        padding: "2px 10px",
-                        marginBottom: "8px",
-                        display: "inline-block",
-                      }}>
-                        {cfg.label}
-                      </span>
-                      <h3 style={{
-                        fontFamily: "var(--font-space-grotesk), sans-serif",
-                        fontSize: "17px",
-                        fontWeight: 600,
-                        color: "#EAEAEA",
-                        marginBottom: "2px",
-                      }}>
-                        {exp.role}
-                      </h3>
-                      <p style={{ color: "#22C55E", fontSize: "13px" }}>{exp.company}</p>
-                    </div>
+                      {/* Badge bidang (warna) + label jenis kegiatan */}
+                      <div className="mb-2 flex flex-wrap items-center gap-2">
+                        <span style={{
+                          fontSize: "11px",
+                          fontWeight: 500,
+                          color: cfg.color,
+                          background: cfg.bg,
+                          border: `1px solid ${cfg.border}`,
+                          borderRadius: "999px",
+                          padding: "2px 10px",
+                          display: "inline-block",
+                        }}>
+                          {cfg.label}
+                        </span>
+                        {exp.tag && (
+                          <span style={{
+                            fontSize: "11px",
+                            color: "#9CA3AF",
+                            border: "1px solid rgba(255,255,255,0.12)",
+                            borderRadius: "999px",
+                            padding: "2px 10px",
+                            display: "inline-block",
+                          }}>
+                            {exp.tag}
+                          </span>
+                        )}
+                      </div>
                     <div className="text-left md:text-right">
                       <p style={{ color: "#9CA3AF", fontSize: "12px", fontFamily: "monospace" }}>
                         {exp.period}

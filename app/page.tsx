@@ -5,6 +5,7 @@ import Projects from "@/sections/Projects";
 import Experience from "@/sections/Experience";
 import About from "@/sections/About";
 import Contact from "@/sections/Contact";
+import Certificates from "@/sections/Cer";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
         <Hero />
         <Projects />
         <Experience />
+        <Certificates />
         <About />
         <Contact />
       </main>

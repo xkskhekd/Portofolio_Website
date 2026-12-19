@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 const navItems = [
   { label: "Proyek", href: "#projects" },
   { label: "Pengalaman", href: "#experience" },
+  { label: "Sertifikat", href: "#certificates" },
   { label: "Tentang", href: "#about" },
   { label: "Kontak", href: "#contact" },
 ];

@@ -6,6 +6,7 @@ const sections = [
   { id: "hero", label: "Hero" },
   { id: "projects", label: "Proyek" },
   { id: "experience", label: "Pengalaman" },
+  { id: "certificates", label: "Sertifikat" },
   { id: "about", label: "Tentang" },
   { id: "contact", label: "Kontak" },
 ];
