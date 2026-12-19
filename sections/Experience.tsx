@@ -9,7 +9,7 @@ const experiences = [
     tag: "Bootcamp",
     role: "AI Cohort Member",
     company: "Coding Camp Powered by DBS Foundation",
-    period: "Februari 2026 - Agustus 2026",
+    period: "Februari 2026 - Juli 2026",
     location: "Remote, Indonesia",
     points: [
       "Berperan sebagai AI Engineer dan Project Manager dalam tim capstone 6 orang, mengembangkan Mirage: sistem prediksi mood berbasis CNN .",
@@ -28,7 +28,7 @@ const experiences = [
     points: [
       "Merancang dan menyampaikan modul pelatihan Arduino Uno untuk angkatan 2024 guna memperkuat pemahaman dasar embedded system.",
       "Menyelenggarakan 2 seminar teknis: “Bedah Buku: Transformasi Energi” dan “Eksplorasi Potensi Panel Surya Sebagai Solusi Energi Terbarukan di Aceh.”",
-      "Mengoordinasikan keikutsertaan tim dalam 4 kompetisi: StatExplore 25 (Big Data), LKTM BKS PTN Wilayah Barat (Penelitian & Pengabdian Masyarakat), GEMASTIK (IoT & Embedded System), dan i3EC’26 (Inovasi & Kewirausahaan).",
+      "Mengoordinasikan keikutsertaan tim dalam 4 kompetisi: StatExplore 25 (Big Data), LKTM BKS PTN Wilayah Barat (Penelitian & Pengabdian Masyarakat), GEMASTIK (IoT & Embedded System), dan i-IEC 2026 (Inovasi & Kewirausahaan).",
       "Menjadi panitia Fakultas Teknik Open House, pameran capaian dan peralatan tiap jurusan bagi mahasiswa baru angkatan 2025.",
     ],
   },
@@ -37,7 +37,7 @@ const experiences = [
     tag: "Asisten Lab",
     role: "Koordinator Asisten Lab Teknik Elektro",
     company: "Universitas Malikussaleh",
-    period: "Maret 2025 - Juni 2026",
+    period: "Februari 2025 - Juni 2026",
     location: "Lhokseumawe, Indonesia",
     points: [
       "Menjadi instruktur di 6 laboratorium teknik listrik, mendukung praktikum mahasiswa semester 2–7.",
@@ -128,7 +128,7 @@ export default function Experience() {
       {/* Header */}
       <div style={{ marginBottom: "48px" }}>
         <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
-          Pengalaman
+          /Pengalaman
         </p>
         <h2
           style={{

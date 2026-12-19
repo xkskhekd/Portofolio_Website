@@ -164,7 +164,7 @@ export default function Certificates() {
       {/* Header */}
       <div style={{ marginBottom: "40px" }}>
         <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
-          Sertifikat
+          /Sertifikat
         </p>
         <h2
           style={{
