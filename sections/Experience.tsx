@@ -209,6 +209,7 @@ export default function Experience() {
                 >
                   {/* Card header */}
                   <div className="mb-2 flex flex-col flex-wrap justify-between gap-2 md:flex-row">
+                    <div>
                       {/* Badge bidang (warna) + label jenis kegiatan */}
                       <div className="mb-2 flex flex-wrap items-center gap-2">
                         <span style={{
@@ -236,6 +237,19 @@ export default function Experience() {
                           </span>
                         )}
                       </div>
+
+                      <h3 style={{
+                        fontFamily: "var(--font-space-grotesk), sans-serif",
+                        fontSize: "17px",
+                        fontWeight: 600,
+                        color: "#EAEAEA",
+                        marginBottom: "2px",
+                      }}>
+                        {exp.role}
+                      </h3>
+                      <p style={{ color: "#22C55E", fontSize: "13px" }}>{exp.company}</p>
+                    </div>
+
                     <div className="text-left md:text-right">
                       <p style={{ color: "#9CA3AF", fontSize: "12px", fontFamily: "monospace" }}>
                         {exp.period}
