@@ -37,8 +37,8 @@ export const certificates: Certificate[] = [
     issuer: "Dicoding Indonesia × DBS Foundation",
     year: "2026",
     category: "course",
-    image: "/images/certificates/coding-camp-2026.webp",
-    extraImages: ["/images/certificates/coding-camp-2026-nilai.webp"],
+    image: "/images/certificates/coding-camp.webp",
+    extraImages: ["/images/certificates/coding-camp-nilai.webp"],
     credentialId: "CC26/GRAD/XXVI-07/CACC251D6Y2280",
     description:
       "Program pelatihan IT selektif hasil kolaborasi DBS Foundation dan Dicoding untuk jalur AI Engineer (9 Februari - 20 Juli 2026). Lulus penuh (Full Graduated) dengan capstone project selesai, nilai 94/100.",
