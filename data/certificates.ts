@@ -1,7 +1,14 @@
-export type CertificateCategory = "course" | "competition" | "organization" | "work" | "other";
+export type CertificateCategory =
+  | "course"
+  | "certification"
+  | "competition"
+  | "organization"
+  | "work"
+  | "other";
 
 export const certificateCategoryLabels: Record<CertificateCategory, string> = {
   course: "Kursus & Pelatihan",
+  certification: "Sertifikasi & Uji Kompetensi",
   competition: "Kompetisi & Penghargaan",
   organization: "Organisasi & Kegiatan",
   work: "Magang & Pekerjaan",
@@ -9,19 +16,19 @@ export const certificateCategoryLabels: Record<CertificateCategory, string> = {
 };
 
 export type Certificate = {
-  id: string;                // unik, huruf kecil dan tanda hubung
+  id: string;                
   title: string;
   issuer: string;
   year: string;
   category: CertificateCategory;
-  image: string;             // taruh file di public/images/certificates/
-  credentialId?: string;     // nomor atau ID kredensial
-  credentialUrl?: string;    // tautan verifikasi resmi
-  description?: string;      // keterangan singkat, tampil di lightbox
-  featured?: boolean;        // true = tampil sebagai kartu unggulan (maksimal 4)
+  image: string;
+  extraImages?: string[];    // halaman lanjutan (nilai, transkrip, dsb.), tampil di lightbox             
+  credentialId?: string;     
+  credentialUrl?: string;    
+  description?: string;     
+  featured?: boolean;        
 };
 
-// Urutan: unggulan dulu (urut kepentingan), lalu sisanya dari yang terbaru.
 export const certificates: Certificate[] = [
   // ===== UNGGULAN =====
   {
@@ -31,9 +38,10 @@ export const certificates: Certificate[] = [
     year: "2026",
     category: "course",
     image: "/images/certificates/coding-camp-2026.webp",
+    extraImages: ["/images/certificates/coding-camp-2026-nilai.webp"],
     credentialId: "CC26/GRAD/XXVI-07/CACC251D6Y2280",
     description:
-      "Program pelatihan IT selektif hasil kolaborasi DBS Foundation dan Dicoding untuk jalur AI Engineer (9 Februari – 20 Juli 2026). Lulus penuh (Full Graduated) dengan capstone project selesai, nilai 94/100.",
+      "Program pelatihan IT selektif hasil kolaborasi DBS Foundation dan Dicoding untuk jalur AI Engineer (9 Februari - 20 Juli 2026). Lulus penuh (Full Graduated) dengan capstone project selesai, nilai 94/100.",
     featured: true,
   },
   {
@@ -61,7 +69,7 @@ export const certificates: Certificate[] = [
     featured: true,
   },
 
-  // ===== DAFTAR TAMBAHAN (terbaru di atas) =====
+  // DAFTAR TAMBAHAN (terbaru di atas)
   {
     id: "asisten-praktikum-teknik-elektro-ii",
     title: "Asisten Praktikum: Praktikum Teknik Elektro II",
@@ -77,12 +85,12 @@ export const certificates: Certificate[] = [
     id: "himatro-riset-pendidikan-2026",
     title: "Anggota Bidang Divisi Riset & Pendidikan",
     issuer: "HIMATRO Universitas Malikussaleh",
-    year: "2025–2026",
+    year: "2025-2026",
     category: "organization",
     image: "/images/certificates/himatro-riset-pendidikan.jpg",
     credentialId: "756/DST/UN45.2.1.1.5/AL.01.03/2026",
     description:
-      "Atas dedikasi, tanggung jawab, dan kontribusi aktif dalam menjalankan tugas serta mengembangkan program kerja HIMATRO periode 2025–2026.",
+      "Atas dedikasi, tanggung jawab, dan kontribusi aktif dalam menjalankan tugas serta mengembangkan program kerja HIMATRO periode 2025-2026.",
   },
   {
     id: "startup-school-pembangkit-energi-bersih",
@@ -103,7 +111,7 @@ export const certificates: Certificate[] = [
     image: "/images/certificates/magang-upt-bkk-2025.webp",
     credentialId: "37/UN45.43/PP.02.10/2025",
     description:
-      "Magang internal 18 Februari – 15 Juli 2025 sebagai Programmer. Predikat A (Sangat Memuaskan), nilai rata-rata 89,71.",
+      "Magang internal 18 Februari - 15 Juli 2025 sebagai Programmer. Predikat A (Sangat Memuaskan), nilai rata-rata 89,71.",
   },
   {
     id: "kkp-pt-inl-2025",
@@ -113,7 +121,7 @@ export const certificates: Certificate[] = [
     category: "work",
     image: "/images/certificates/kkp-inl-2025.webp",
     credentialId: "01/INL/SDM/I/2026",
-    description: "Kerja praktik 6 Januari – 28 Februari 2025 di Divisi Maintenance. Hasil: Baik.",
+    description: "Kerja praktik 6 Januari - 28 Februari 2025 di Divisi Maintenance. Hasil: Baik.",
   },
   {
     id: "pelatihan-instalasi-listrik-himatro-2023",
@@ -124,6 +132,38 @@ export const certificates: Certificate[] = [
     image: "/images/certificates/pelatihan-instalasi-2023.webp",
     credentialId: "134/SUK/PELATIHAN/HIMATRO/VI/2023",
     description:
-      "Peserta pelatihan 17–18 Juni 2023 (24 jam): komponen dan simbol instalasi listrik, perancangan wiring diagram, perakitan, dan presentasi hasil instalasi.",
+      "Peserta pelatihan 17-18 Juni 2023 (24 jam): komponen dan simbol instalasi listrik, perancangan wiring diagram, perakitan, dan presentasi hasil instalasi.",
+  },
+    {
+    id: "uji-kompetensi-rpl-2022",
+    title: "Sertifikat Uji Kompetensi: Rekayasa Perangkat Lunak",
+    issuer: "SMK Al Washliyah 2 Perdagangan, penguji eksternal CV Dwin Technology Medan",
+    year: "2022",
+    category: "certification",
+    image: "/images/certificates/uji-kompetensi-rpl-2022.webp",
+    credentialId: "202210202757004607208900001",
+    description:
+      "Uji kompetensi keahlian dengan penugasan “Membuat Aplikasi Catatan Perjalanan”. Predikat Sangat Kompeten, mencakup 12 unit kompetensi (antara lain implementasi user interface, SQL, struktur data, dan pemrograman terstruktur). Berlaku 3 tahun sejak 31 Mei 2022.",
+  },
+  {
+    id: "pkl-pt-inl-2021",
+    title: "Praktik Kerja Lapangan: Area Kerja IT",
+    issuer: "PT Industri Nabati Lestari",
+    year: "2021",
+    category: "work",
+    image: "/images/certificates/pkl-inl-2021.webp",
+    description:
+      "PKL selama 90 hari (7 Juli - 18 Oktober 2021) di bagian IT. Hasil: Baik, nilai rata-rata 83.",
+  },
+  {
+    id: "lks-smk-sumut-2021",
+    title: "Peserta LKS SMK Tingkat Provinsi Sumatera Utara: IT Software Solution for Business",
+    issuer: "Dinas Pendidikan Provinsi Sumatera Utara",
+    year: "2021",
+    category: "competition",
+    image: "/images/certificates/lks-smk-2021.webp",
+    credentialId: "421.5/6818/BID.SMK/IX/2021",
+    description:
+      "Peserta Lomba Kompetensi Siswa (LKS) SMK tingkat Provinsi Sumatera Utara, Gelombang I (29 September - 2 Oktober 2021, Deli Serdang), bidang lomba IT Software Solution for Business.",
   },
 ];
