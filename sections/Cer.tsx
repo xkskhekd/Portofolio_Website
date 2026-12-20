@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import clsx from "clsx";
 import {
   ChevronDown,
   ChevronLeft,
@@ -20,21 +19,18 @@ import {
   type Certificate,
 } from "@/data/certificates";
 
-const FEATURED_MAX = 4;
+const FEATURED_MAX = 3;
 const LIST_LIMIT = 5;
+
+// Rasio awal (A4 landscape) dipakai sebentar sampai gambar selesai dimuat
+const DEFAULT_RATIO = 1.414;
+// Tinggi maksimal gambar di lightbox, sisanya untuk teks keterangan
+const IMG_MAX_VH = 68;
 
 const pagesOf = (cert: Certificate) => [cert.image, ...(cert.extraImages ?? [])];
 
-/* ---------- Kartu unggulan (bento) ---------- */
-function FeaturedCard({
-  cert,
-  onOpen,
-  className,
-}: {
-  cert: Certificate;
-  onOpen: () => void;
-  className?: string;
-}) {
+/* ---------- Kartu unggulan ---------- */
+function FeaturedCard({ cert, onOpen }: { cert: Certificate; onOpen: () => void }) {
   const pageCount = pagesOf(cert).length;
 
   return (
@@ -42,19 +38,16 @@ function FeaturedCard({
       type="button"
       onClick={onOpen}
       aria-label={`Lihat sertifikat ${cert.title}`}
-      className={clsx(
-        "group flex min-h-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/7 bg-surface text-left transition duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)]",
-        className
-      )}
+      className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/7 bg-surface text-left transition duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)]"
     >
-      {/* Gambar tidak dipotong: object-contain di atas latar gelap */}
-      <div className="relative min-h-0 flex-1 bg-background">
+      {/* Sertifikat mengisi penuh bingkai; bagian atas yang ditampilkan */}
+      <div className="relative aspect-4/3 w-full overflow-hidden bg-background">
         <Image
           src={cert.image}
           alt={`Sertifikat ${cert.title}`}
           fill
-          sizes="(max-width: 768px) 100vw, 760px"
-          className="object-contain p-3 transition-transform duration-400 group-hover:scale-103"
+          sizes="(max-width: 768px) 100vw, 380px"
+          className="object-cover object-top transition-transform duration-400 group-hover:scale-105"
         />
         {pageCount > 1 && (
           <span className="absolute top-3 right-3 rounded-full border border-white/10 bg-black/60 px-2.5 py-0.5 text-[10px] text-text-dim">
@@ -79,7 +72,11 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
   const pages = pagesOf(cert);
   const hasMany = pages.length > 1;
   const [page, setPage] = useState(0);
+  const [ratios, setRatios] = useState<Record<string, number>>({});
   const closeRef = useRef<HTMLButtonElement>(null);
+
+  const src = pages[page];
+  const ratio = ratios[src] ?? DEFAULT_RATIO;
 
   const prev = useCallback(
     () => setPage((p) => (p - 1 + pages.length) % pages.length),
@@ -123,8 +120,12 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
       aria-modal="true"
       aria-label={`Sertifikat ${cert.title}`}
     >
+      {/* Lebar kotak mengikuti rasio gambar, jadi tidak ada ruang kosong */}
       <div
-        className="relative flex max-h-full w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface"
+        className="relative flex max-h-[calc(100dvh-2rem)] flex-col overflow-y-auto rounded-2xl border border-white/10 bg-surface transition-[width] duration-300"
+        style={{
+          width: `min(calc(100vw - 2rem), 56rem, max(20rem, calc(${IMG_MAX_VH}vh * ${ratio})))`,
+        }}
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -137,14 +138,21 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
           <X size={18} />
         </button>
 
-        <div className="relative h-[55vh] w-full shrink-0 bg-background">
+        <div
+          className="relative w-full shrink-0 bg-background"
+          style={{ aspectRatio: ratio }}
+        >
           <Image
-            key={pages[page]}
-            src={pages[page]}
+            key={src}
+            src={src}
             alt={`Sertifikat ${cert.title}, halaman ${page + 1} dari ${pages.length}`}
             fill
             sizes="(max-width: 1024px) 100vw, 896px"
-            className="object-contain p-4"
+            className="object-contain"
+            onLoad={(e) => {
+              const { naturalWidth: w, naturalHeight: h } = e.currentTarget;
+              if (w && h) setRatios((r) => ({ ...r, [src]: w / h }));
+            }}
           />
 
           {hasMany && (
@@ -175,16 +183,25 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
           )}
         </div>
 
-        <div className="overflow-y-auto p-5">
+        <div className="p-5">
           <h3 className="font-heading text-lg font-semibold text-text">{cert.title}</h3>
           <p className="mt-1 text-sm text-accent">{cert.issuer}</p>
 
-          <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[13px] text-text-dim">
+          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 text-[13px] text-text-dim">
             <span>{cert.year}</span>
             <span>{certificateCategoryLabels[cert.category]}</span>
             {cert.credentialId && (
               <span className="font-mono text-xs break-all">No. {cert.credentialId}</span>
             )}
+            <a
+              href={src}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-accent no-underline hover:underline"
+            >
+              <ExternalLink size={12} />
+              Buka ukuran penuh
+            </a>
           </div>
 
           {cert.description && (
@@ -228,7 +245,6 @@ export default function Certificates() {
   const rest = certificates.filter((c) => !featured.includes(c));
   const visibleRest = expanded ? rest : rest.slice(0, LIST_LIMIT);
   const hasMore = rest.length > LIST_LIMIT;
-  const isBento = featured.length === FEATURED_MAX;
 
   return (
     <SectionWrapper id="certificates">
@@ -253,21 +269,11 @@ export default function Certificates() {
         </p>
       </div>
 
-      {/* Bento: 4 unggulan = 1 kartu besar + 3 kartu kecil */}
+      {/* Unggulan: maksimal 3 kartu sejajar dengan ukuran sama */}
       {featured.length > 0 && (
-        <div
-          className={clsx(
-            "grid auto-rows-[220px] grid-cols-1 gap-4 md:grid-cols-3",
-            isBento ? "md:auto-rows-[190px]" : "md:auto-rows-[260px]"
-          )}
-        >
-          {featured.map((cert, i) => (
-            <FeaturedCard
-              key={cert.id}
-              cert={cert}
-              onOpen={() => setSelected(cert)}
-              className={isBento && i === 0 ? "md:col-span-2 md:row-span-3" : undefined}
-            />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {featured.map((cert) => (
+            <FeaturedCard key={cert.id} cert={cert} onOpen={() => setSelected(cert)} />
           ))}
         </div>
       )}

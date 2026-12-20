@@ -22,7 +22,7 @@ export type Certificate = {
   year: string;
   category: CertificateCategory;
   image: string;
-  extraImages?: string[];    // halaman lanjutan (nilai, transkrip, dsb.), tampil di lightbox             
+  extraImages?: string[];            
   credentialId?: string;     
   credentialUrl?: string;    
   description?: string;     
