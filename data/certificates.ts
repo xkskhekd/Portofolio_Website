@@ -69,7 +69,6 @@ export const certificates: Certificate[] = [
     featured: true,
   },
 
-  // DAFTAR TAMBAHAN (terbaru di atas)
   {
     id: "asisten-praktikum-teknik-elektro-ii",
     title: "Asisten Praktikum: Praktikum Teknik Elektro II",
@@ -87,7 +86,7 @@ export const certificates: Certificate[] = [
     issuer: "HIMATRO Universitas Malikussaleh",
     year: "2025-2026",
     category: "organization",
-    image: "/images/certificates/himatro-riset-pendidikan.jpg",
+    image: "/images/certificates/himatro-riset-pendidikan.webp",
     credentialId: "756/DST/UN45.2.1.1.5/AL.01.03/2026",
     description:
       "Atas dedikasi, tanggung jawab, dan kontribusi aktif dalam menjalankan tugas serta mengembangkan program kerja HIMATRO periode 2025-2026.",
