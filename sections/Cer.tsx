@@ -240,6 +240,7 @@ export default function Certificates() {
   const close = useCallback(() => setSelected(null), []);
 
   if (certificates.length === 0) return null;
+  const total = certificates.reduce((n, c) => n + (c.count ?? 1), 0);
 
   const featured = certificates.filter((c) => c.featured).slice(0, FEATURED_MAX);
   const rest = certificates.filter((c) => !featured.includes(c));
@@ -264,7 +265,7 @@ export default function Certificates() {
           Sertifikat & Penghargaan
         </h2>
         <p style={{ color: "#9CA3AF", fontSize: "15px", marginTop: "12px", lineHeight: 1.65 }}>
-          {certificates.length} sertifikat dari kursus, kompetisi, dan kegiatan organisasi.
+          {total} sertifikat dari kursus, kompetisi, magang, dan kegiatan organisasi.
           Klik untuk melihat versi lengkapnya.
         </p>
       </div>

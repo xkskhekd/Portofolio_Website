@@ -4,6 +4,7 @@ export type CertificateCategory =
   | "competition"
   | "organization"
   | "work"
+  | "ip"
   | "other";
 
 export const certificateCategoryLabels: Record<CertificateCategory, string> = {
@@ -12,8 +13,10 @@ export const certificateCategoryLabels: Record<CertificateCategory, string> = {
   competition: "Kompetisi & Penghargaan",
   organization: "Organisasi & Kegiatan",
   work: "Magang & Pekerjaan",
+  ip: "Hak Kekayaan Intelektual",
   other: "Lainnya",
 };
+
 
 export type Certificate = {
   id: string;                
@@ -22,7 +25,8 @@ export type Certificate = {
   year: string;
   category: CertificateCategory;
   image: string;
-  extraImages?: string[];            
+  extraImages?: string[];  
+  count?: number;          
   credentialId?: string;     
   credentialUrl?: string;    
   description?: string;     
@@ -68,17 +72,46 @@ export const certificates: Certificate[] = [
       "Peraih pendanaan bidang PKM-PM Program Kreativitas Mahasiswa 2025 untuk “Si Gempi: Komik Edukasi Hukum Cambuk Berbasis AR 3D Sebagai Solusi Pencegahan Jarimah di SMAN 1 Kuta Makmur”, bersama tim 5 orang dari Universitas Malikussaleh.",
     featured: true,
   },
-
   {
-    id: "asisten-praktikum-teknik-elektro-ii",
-    title: "Asisten Praktikum: Praktikum Teknik Elektro II",
-    issuer: "Laboratorium Teknik Elektro, Universitas Malikussaleh",
+    id: "ukm-srr-pemateri-mini-energy-project-2026",
+    title: "Pemateri: Pelatihan Perangkaian Prototipe Mini Energy Project",
+    issuer: "UKM Sains, Riset dan Robotika, Universitas Malikussaleh",
     year: "2026",
-    category: "work",
-    image: "/images/certificates/asisten-praktikum-2026.webp",
-    credentialId: "132/UN45.2.1.2.5/TA.00.00/2026",
+    category: "organization",
+    image: "/images/certificates/ukm-srr-pemateri-2026.webp",
+    credentialId: "001/UKM-SRR/ENERVA/X/2026",
     description:
-      "Asisten praktikum semester Ganjil 2025/2026, Laboratorium Sistem Tenaga Listrik dan Komunikasi.",
+      "Sertifikat penghargaan sebagai pemateri pada pelatihan perangkaian prototipe mini energy project yang diselenggarakan Divisi Sains dan Konversi Energi UKM Sains, Riset dan Robotika (3 Oktober 2026, Lhokseumawe).",
+  },
+  {
+    id: "hak-cipta-si-gempi-2026",
+    title: "Surat Pencatatan Ciptaan (Hak Cipta): Si Gempi",
+    issuer: "Kementerian Hukum RI, Direktorat Jenderal Kekayaan Intelektual",
+    year: "2026",
+    category: "ip",
+    image: "/images/certificates/hak-cipta-si-gempi-2026.webp",
+    extraImages: ["/images/certificates/hak-cipta-si-gempi-2026-2.webp"],
+    credentialId: "001105688",
+    description:
+      "Pencatatan hak cipta berjenis Buku untuk “Si Gempi”, atas nama tim pencipta berjumlah 6 orang. Nomor permohonan EC002026019758 (31 Januari 2026), pertama kali diumumkan 19 Desember 2025.",
+  },
+  {
+    id: "asisten-praktikum-teknik-elektro",
+    title: "Asisten Praktikum Laboratorium Teknik Elektro (6 sertifikat)",
+    issuer: "Laboratorium Teknik Elektro, Universitas Malikussaleh",
+    year: "2025-2026",
+    category: "work",
+    count: 6,
+    image: "/images/certificates/asisten-praktikum-te1-2026.webp",
+    extraImages: [
+      "/images/certificates/asisten-praktikum-fisika-2026.webp",
+      "/images/certificates/asisten-praktikum-te2-2026.webp",
+      "/images/certificates/asisten-praktikum-dasar-komputer-2026.webp",
+      "/images/certificates/asisten-praktikum-sistem-tenaga-2025.webp",
+      "/images/certificates/asisten-praktikum-te1-2025.webp",
+    ],
+    description:
+      "Enam sertifikat asisten praktikum: Teknik Elektro I (Genap 2025/2026), Praktikum Fisika (Genap 2025/2026), Teknik Elektro II (Ganjil 2025/2026), Praktikum Dasar Komputer (Ganjil 2025/2026), Sistem Tenaga I (Genap 2024/2025), dan Teknik Elektro I (Genap 2024/2025). Gunakan tombol panah untuk melihat tiap sertifikat.",
   },
   {
     id: "himatro-riset-pendidikan-2026",
@@ -100,6 +133,17 @@ export const certificates: Certificate[] = [
     image: "/images/certificates/startup-school-energi-bersih.webp",
     credentialId: "v3kzonxjdd",
     description: "Diterbitkan 14 Februari 2026.",
+  },
+  {
+    id: "kuliah-umum-bedah-buku-transformasi-energi-2026",
+    title: "Panitia Kuliah Umum: Bedah Buku “Transformasi Energi: Mewujudkan Kehidupan Ramah Lingkungan”",
+    issuer: "Jurusan Teknik Elektro, Universitas Malikussaleh",
+    year: "2026",
+    category: "organization",
+    image: "/images/certificates/kuliah-umum-bedah-buku-2026.png",
+    credentialId: "001/P-KU-TE/VI/2026",
+    description:
+      "Panitia kegiatan kuliah umum “Literature Review: Bedah Buku ‘Transformasi Energi: Mewujudkan Kehidupan Ramah Lingkungan’” yang diselenggarakan Jurusan Teknik Elektro, 25 Juni 2026.",
   },
   {
     id: "magang-internal-upt-bkk-2025",
@@ -129,6 +173,7 @@ export const certificates: Certificate[] = [
     year: "2023",
     category: "course",
     image: "/images/certificates/pelatihan-instalasi-2023.webp",
+    extraImages: ["/images/certificates/pelatihan-instalasi-2023-2.webp"],
     credentialId: "134/SUK/PELATIHAN/HIMATRO/VI/2023",
     description:
       "Peserta pelatihan 17-18 Juni 2023 (24 jam): komponen dan simbol instalasi listrik, perancangan wiring diagram, perakitan, dan presentasi hasil instalasi.",
@@ -140,6 +185,7 @@ export const certificates: Certificate[] = [
     year: "2022",
     category: "certification",
     image: "/images/certificates/uji-kompetensi-rpl-2022.webp",
+    extraImages: ["/images/certificates/uji-kompetensi-rpl-2022-2.webp"],
     credentialId: "202210202757004607208900001",
     description:
       "Uji kompetensi keahlian dengan penugasan “Membuat Aplikasi Catatan Perjalanan”. Predikat Sangat Kompeten, mencakup 12 unit kompetensi (antara lain implementasi user interface, SQL, struktur data, dan pemrograman terstruktur). Berlaku 3 tahun sejak 31 Mei 2022.",
@@ -151,6 +197,8 @@ export const certificates: Certificate[] = [
     year: "2021",
     category: "work",
     image: "/images/certificates/pkl-inl-2021.webp",
+    extraImages: ["/images/certificates/pkl-inl-2021-2.webp"],
+    credentialId: "016/INL/PIA/XI/2021",
     description:
       "PKL selama 90 hari (7 Juli - 18 Oktober 2021) di bagian IT. Hasil: Baik, nilai rata-rata 83.",
   },
