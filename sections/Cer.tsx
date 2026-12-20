@@ -4,7 +4,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import clsx from "clsx";
-import { ChevronDown, ChevronUp, ExternalLink, Maximize2, X } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  ExternalLink,
+  Maximize2,
+  X,
+} from "lucide-react";
 import SectionWrapper from "@/components/SectionWrapper";
 import {
   certificates,
@@ -14,6 +22,8 @@ import {
 
 const FEATURED_MAX = 4;
 const LIST_LIMIT = 5;
+
+const pagesOf = (cert: Certificate) => [cert.image, ...(cert.extraImages ?? [])];
 
 /* ---------- Kartu unggulan (bento) ---------- */
 function FeaturedCard({
@@ -25,13 +35,15 @@ function FeaturedCard({
   onOpen: () => void;
   className?: string;
 }) {
+  const pageCount = pagesOf(cert).length;
+
   return (
     <button
       type="button"
       onClick={onOpen}
       aria-label={`Lihat sertifikat ${cert.title}`}
       className={clsx(
-        "group flex min-h-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-surface text-left transition duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)]",
+        "group flex min-h-0 cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/7 bg-surface text-left transition duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)]",
         className
       )}
     >
@@ -44,6 +56,11 @@ function FeaturedCard({
           sizes="(max-width: 768px) 100vw, 760px"
           className="object-contain p-3 transition-transform duration-400 group-hover:scale-103"
         />
+        {pageCount > 1 && (
+          <span className="absolute top-3 right-3 rounded-full border border-white/10 bg-black/60 px-2.5 py-0.5 text-[10px] text-text-dim">
+            {pageCount} halaman
+          </span>
+        )}
       </div>
       <div className="border-t border-white/6 px-4 py-3">
         <p className="font-heading line-clamp-2 text-[13px] leading-snug font-semibold text-text">
@@ -58,89 +75,143 @@ function FeaturedCard({
 }
 
 /* ---------- Lightbox ---------- */
-function Lightbox({ cert, onClose }: { cert: Certificate | null; onClose: () => void }) {
+function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => void }) {
+  const pages = pagesOf(cert);
+  const hasMany = pages.length > 1;
+  const [page, setPage] = useState(0);
   const closeRef = useRef<HTMLButtonElement>(null);
 
+  const prev = useCallback(
+    () => setPage((p) => (p - 1 + pages.length) % pages.length),
+    [pages.length]
+  );
+  const next = useCallback(
+    () => setPage((p) => (p + 1) % pages.length),
+    [pages.length]
+  );
+
+  // Esc menutup, panah kiri/kanan berpindah halaman
   useEffect(() => {
-    if (!cert) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (hasMany && e.key === "ArrowLeft") prev();
+      if (hasMany && e.key === "ArrowRight") next();
     };
     document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose, prev, next, hasMany]);
+
+  // Kunci scroll halaman di belakang selama lightbox terbuka
+  useEffect(() => {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
     return () => {
-      document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
     };
-  }, [cert, onClose]);
+  }, []);
 
   return (
-    <AnimatePresence>
-      {cert && (
-        <motion.div
-          className="fixed inset-0 z-60 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
+    <motion.div
+      className="fixed inset-0 z-60 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Sertifikat ${cert.title}`}
+    >
+      <div
+        className="relative flex max-h-full w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          ref={closeRef}
+          type="button"
           onClick={onClose}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Sertifikat ${cert.title}`}
+          aria-label="Tutup"
+          className="absolute top-3 right-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/60 text-text-dim transition-colors hover:text-accent"
         >
-          <div
-            className="relative flex max-h-full w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={onClose}
-              aria-label="Tutup"
-              className="absolute top-3 right-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/60 text-text-dim transition-colors hover:text-accent"
-            >
-              <X size={18} />
-            </button>
+          <X size={18} />
+        </button>
 
-            <div className="relative h-[55vh] w-full shrink-0 bg-background">
-              <Image
-                src={cert.image}
-                alt={`Sertifikat ${cert.title}`}
-                fill
-                sizes="(max-width: 1024px) 100vw, 896px"
-                className="object-contain p-4"
-              />
-            </div>
+        <div className="relative h-[55vh] w-full shrink-0 bg-background">
+          <Image
+            key={pages[page]}
+            src={pages[page]}
+            alt={`Sertifikat ${cert.title}, halaman ${page + 1} dari ${pages.length}`}
+            fill
+            sizes="(max-width: 1024px) 100vw, 896px"
+            className="object-contain p-4"
+          />
 
-            <div className="overflow-y-auto p-5">
-              <h3 className="font-heading text-lg font-semibold text-text">{cert.title}</h3>
-              <p className="mt-1 text-sm text-accent">{cert.issuer}</p>
+          {hasMany && (
+            <>
+              <button
+                type="button"
+                onClick={prev}
+                aria-label="Halaman sebelumnya"
+                className="absolute top-1/2 left-3 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/60 text-text-dim transition-colors hover:text-accent"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={next}
+                aria-label="Halaman berikutnya"
+                className="absolute top-1/2 right-3 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/60 text-text-dim transition-colors hover:text-accent"
+              >
+                <ChevronRight size={18} />
+              </button>
+              <span
+                aria-live="polite"
+                className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-black/60 px-3 py-1 text-[11px] text-text-dim"
+              >
+                Halaman {page + 1} dari {pages.length}
+              </span>
+            </>
+          )}
+        </div>
 
-              <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[13px] text-text-dim">
-                <span>{cert.year}</span>
-                <span>{certificateCategoryLabels[cert.category]}</span>
-                {cert.credentialId && (
-                  <span className="font-mono text-xs break-all">No. {cert.credentialId}</span>
-                )}
-              </div>
+        <div className="overflow-y-auto p-5">
+          <h3 className="font-heading text-lg font-semibold text-text">{cert.title}</h3>
+          <p className="mt-1 text-sm text-accent">{cert.issuer}</p>
 
-              {cert.credentialUrl && (
-                <a
-                  href={cert.credentialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/8 px-4 py-2 text-[13px] text-accent no-underline transition-colors hover:bg-accent/15"
-                >
-                  <ExternalLink size={14} />
-                  Verifikasi sertifikat
-                </a>
-              )}
-            </div>
+          <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-[13px] text-text-dim">
+            <span>{cert.year}</span>
+            <span>{certificateCategoryLabels[cert.category]}</span>
+            {cert.credentialId && (
+              <span className="font-mono text-xs break-all">No. {cert.credentialId}</span>
+            )}
           </div>
-        </motion.div>
-      )}
+
+          {cert.description && (
+            <p className="mt-3 text-[13px] leading-relaxed text-text-dim">{cert.description}</p>
+          )}
+
+          {cert.credentialUrl && (
+            <a
+              href={cert.credentialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/8 px-4 py-2 text-[13px] text-accent no-underline transition-colors hover:bg-accent/15"
+            >
+              <ExternalLink size={14} />
+              Verifikasi sertifikat
+            </a>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+function Lightbox({ cert, onClose }: { cert: Certificate | null; onClose: () => void }) {
+  return (
+    <AnimatePresence>
+      {cert && <LightboxPanel key={cert.id} cert={cert} onClose={onClose} />}
     </AnimatePresence>
   );
 }
@@ -164,7 +235,7 @@ export default function Certificates() {
       {/* Header */}
       <div style={{ marginBottom: "40px" }}>
         <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
-          /Sertifikat
+          Sertifikat
         </p>
         <h2
           style={{
