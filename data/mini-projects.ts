@@ -9,11 +9,11 @@ export type MiniProject = {
 export const miniProjects: MiniProject[] = [
 // ===== ELECTRICAL =====
 {
-  title: "Instalasi Rumah Sederhana",
+  title: "Pemetaan Hotspot dan Penyerapan Foton pada Panel Surya Monokristalin dan Polikristalin",
   category: "electrical",
-  year: "2023",
-  context: "Pelatihan Kejuruan - Program Pelatihan Jurusan Teknik Elektro",
-  overview: "Praktik instalasi kelistrikan rumah sederhana (titik lampu, stop kontak, MCB, saklar) dalam program pelatihan kejuruan jurusan.",
+  year: "2026",
+  context: "Penelitian dosen sebagai Asisten Dosen",
+  overview: "Membandingkan sebaran suhu, hotspot, dan serapan relatif cahaya pada panel surya monokristalin dan polikristalin di bawah irradiansi matahari 1.007–1.255 W/m². Suhu rata-rata panel mono 44,9 °C dan poli 43,3 °C, sedangkan lokasi hotspot dan titik serapan terbanyak berpindah antar percobaan dan tidak saling berkaitan.",
 },
 {
   title: "Reverse Engineering Sistem Kendali Robot Humanoid",
@@ -21,6 +21,20 @@ export const miniProjects: MiniProject[] = [
   year: "2026",
   context: "Proyek mandiri - persiapan kompetisi robotika",
   overview: "Membongkar dan memetakan sistem elektronik robot humanoid berbasis custom PCB tanpa dokumentasi (tracing jalur dan identifikasi IC) sebagai dasar perancangan sistem kendali gerak baru.",
+},
+{
+  title: "Elektro KWUService: Peduli Bencana Servis Elektronik Gratis",
+  category: "electrical",
+  year: "2025",
+  context: "Kegiatan Sosial Jurusan Teknik Elektro - Lhokseumawe",
+  overview: "Layanan perbaikan gratis alat elektronik rumah tangga bagi warga sekitar kampus di Lhokseumawe.",
+},
+{
+  title: "SLD Site PMG2 PT Industri Nabati Lestari (AutoCAD)",
+  category: "electrical",
+  year: "2025",
+  context: "Magang - PT Industri Nabati Lestari",
+  overview: "Menggambar ulang dan memperbarui Single Line Diagram (SLD) site PMG2 menggunakan AutoCAD.",
 },
 {
   title: "Simulasi Proteksi Relay Arus Lebih",
@@ -37,18 +51,11 @@ export const miniProjects: MiniProject[] = [
   overview: "Merancang dan membuat prototype sistem input digital berbasis keypad dengan PCB custom single-layer.",
 },
 {
-  title: "Elektro KWUService: Peduli Bencana Servis Elektronik Gratis",
+  title: "Instalasi Rumah Sederhana",
   category: "electrical",
-  year: "2025",
-  context: "Kegiatan Sosial Jurusan Teknik Elektro - Lhokseumawe",
-  overview: "Layanan perbaikan gratis alat elektronik rumah tangga bagi warga sekitar kampus di Lhokseumawe.",
-},
-{
-  title: "SLD Site PMG2 PT Industri Nabati Lestari (AutoCAD)",
-  category: "electrical",
-  year: "2025",
-  context: "Magang - PT Industri Nabati Lestari",
-  overview: "Menggambar ulang dan memperbarui Single Line Diagram (SLD) site PMG2 menggunakan AutoCAD.",
+  year: "2023",
+  context: "Pelatihan Kejuruan - Program Pelatihan Jurusan Teknik Elektro",
+  overview: "Praktik instalasi kelistrikan rumah sederhana (titik lampu, stop kontak, MCB, saklar) dalam program pelatihan kejuruan jurusan.",
 },
 
     // ===== ML =====
