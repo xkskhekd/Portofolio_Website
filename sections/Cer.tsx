@@ -77,6 +77,9 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
 
   const src = pages[page];
   const ratio = ratios[src] ?? DEFAULT_RATIO;
+  const info = cert.pageInfo?.[page];
+  const credentialId = info?.credentialId ?? cert.credentialId;
+  const credentialUrl = info?.credentialUrl ?? cert.credentialUrl;
 
   const prev = useCallback(
     () => setPage((p) => (p - 1 + pages.length) % pages.length),
@@ -187,11 +190,22 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
           <h3 className="font-heading text-lg font-semibold text-text">{cert.title}</h3>
           <p className="mt-1 text-sm text-accent">{cert.issuer}</p>
 
+          {info?.label && (
+            <p className="mt-3 rounded-lg border border-accent/20 bg-accent/5 px-3 py-2 text-[13px] text-text">
+              {hasMany && (
+                <span className="mr-2 font-mono text-accent">
+                  {page + 1}/{pages.length}
+                </span>
+              )}
+              {info.label}
+            </p>
+          )}
+
           <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 text-[13px] text-text-dim">
             <span>{cert.year}</span>
             <span>{certificateCategoryLabels[cert.category]}</span>
-            {cert.credentialId && (
-              <span className="font-mono text-xs break-all">No. {cert.credentialId}</span>
+            {credentialId && (
+              <span className="font-mono text-xs break-all">No. {credentialId}</span>
             )}
             <a
               href={src}
@@ -208,9 +222,9 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
             <p className="mt-3 text-[13px] leading-relaxed text-text-dim">{cert.description}</p>
           )}
 
-          {cert.credentialUrl && (
+          {credentialUrl && (
             <a
-              href={cert.credentialUrl}
+              href={credentialUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/8 px-4 py-2 text-[13px] text-accent no-underline transition-colors hover:bg-accent/15"

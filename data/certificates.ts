@@ -17,6 +17,11 @@ export const certificateCategoryLabels: Record<CertificateCategory, string> = {
   other: "Lainnya",
 };
 
+export type PageInfo = {
+  label?: string;       
+  credentialId?: string;   
+  credentialUrl?: string; 
+};
 
 export type Certificate = {
   id: string;                
@@ -26,6 +31,7 @@ export type Certificate = {
   category: CertificateCategory;
   image: string;
   extraImages?: string[];  
+  pageInfo?: PageInfo[];
   count?: number;          
   credentialId?: string;     
   credentialUrl?: string;    
@@ -34,7 +40,6 @@ export type Certificate = {
 };
 
 export const certificates: Certificate[] = [
-  // ===== UNGGULAN =====
   {
     id: "coding-camp-2026-ai-engineer",
     title: "Coding Camp 2026 powered by DBS Foundation: AI Engineer",
@@ -110,8 +115,16 @@ export const certificates: Certificate[] = [
       "/images/certificates/asisten-praktikum-sistem-tenaga-2025.webp",
       "/images/certificates/asisten-praktikum-te1-2025.webp",
     ],
+    pageInfo: [
+      { label: "Teknik Elektro I · Semester Genap 2025/2026", credentialId: "181/UN45.2.1.2.5/TA.00.00/2026" },
+      { label: "Praktikum Fisika · Semester Genap 2025/2026", credentialId: "168/UN.45.2.1.2.5/TA.00.00/2026" },
+      { label: "Teknik Elektro II · Semester Ganjil 2025/2026", credentialId: "132/UN45.2.1.2.5/TA.00.00/2026" },
+      { label: "Praktikum Dasar Komputer · Semester Ganjil 2025/2026", credentialId: "119/UN45.2.1.2.5./TA.00.00/2026" },
+      { label: "Sistem Tenaga I · Semester Genap 2024/2025", credentialId: "279/UN45.2.1.2.5/TA.00.00/2025" },
+      { label: "Teknik Elektro I · Semester Genap 2024/2025", credentialId: "257/UN45.2.1.2.5/TA.00.00/2025" },
+    ],
     description:
-      "Enam sertifikat asisten praktikum: Teknik Elektro I (Genap 2025/2026), Praktikum Fisika (Genap 2025/2026), Teknik Elektro II (Ganjil 2025/2026), Praktikum Dasar Komputer (Ganjil 2025/2026), Sistem Tenaga I (Genap 2024/2025), dan Teknik Elektro I (Genap 2024/2025). Gunakan tombol panah untuk melihat tiap sertifikat.",
+      "Enam sertifikat asisten praktikum: Teknik Elektro I (Genap 2025/2026), Praktikum Fisika (Genap 2025/2026), Teknik Elektro II (Ganjil 2025/2026), Praktikum Dasar Komputer (Ganjil 2025/2026), Sistem Tenaga I (Genap 2024/2025), dan Teknik Elektro I (Genap 2024/2025).",
   },
   {
     id: "himatro-riset-pendidikan-2026",
@@ -133,6 +146,56 @@ export const certificates: Certificate[] = [
     image: "/images/certificates/startup-school-energi-bersih.webp",
     credentialId: "v3kzonxjdd",
     description: "Diterbitkan 14 Februari 2026.",
+  },
+  {
+    id: "dicoding-kelas-ai-data-cloud",
+    title: "Kelas Dicoding: AI, Data Science, dan Cloud (4 sertifikat)",
+    issuer: "Dicoding Indonesia",
+    year: "2026",
+    category: "course",
+    count: 4,
+    image: "/images/certificates/dicoding-deep-learning-mahir.webp",
+    extraImages: [
+      "/images/certificates/dicoding-belajar-fundamental-deep-learning.webp",
+      "/images/certificates/dicoding-belajar-fundamental-pemrosesan-data.webp",
+      "/images/certificates/dicoding-gen-ai-azure.webp",
+      "/images/certificates/dicoding-data-science-fabric.webp",
+      "/images/certificates/dicoding-aws-cloud-practitioner.webp",
+    ],
+    pageInfo: [
+      {
+        label: "Membangun Proyek Deep Learning Tingkat Mahir · 4 Juni 2026 · 90 jam",
+        credentialId: "NVP7N2R8RZR0",
+        credentialUrl: "https://www.dicoding.com/certificates/NVP7N2R8RZR0",
+      },
+      {
+        label: "Belajar Fundamental Deep Learning · 22 Mei 2026 · 110 jam",
+        credentialId: "RVZK02N8EZD5",
+        credentialUrl: "https://www.dicoding.com/certificates/RVZK02N8EZD5",
+      },
+      {
+        label: "Belajar Fundamental Pemrosesan Data · 16 Juni 2026 · 70 jam",
+        credentialId: "2VX3076G4XYQ",
+        credentialUrl: "https://www.dicoding.com/certificates/2VX3076G4XYQ",
+      },
+      {
+        label: "Membangun Aplikasi Gen AI dengan Microsoft Azure · 26 Mei 2026 · 8 jam",
+        credentialId: "KEXLMQ06RZG2",
+        credentialUrl: "https://www.dicoding.com/certificates/KEXLMQ06RZG2",
+      },
+      {
+        label: "Belajar Penerapan Data Science dengan Microsoft Fabric · 26 Mei 2026 · 6 jam",
+        credentialId: "72ZDMJ8LQZYW",
+        credentialUrl: "https://www.dicoding.com/certificates/72ZDMJ8LQZYW",
+      },
+      {
+        label: "Cloud Practitioner Essentials (Belajar Dasar AWS Cloud) · 19 September 2024 · 13 jam",
+        credentialId: "QLZ97JRE7P5D",
+        credentialUrl: "https://www.dicoding.com/certificates/QLZ97JRE7P5D",
+      },
+    ],
+    description:
+      "Empat sertifikat kompetensi Dicoding. Deep Learning Tingkat Mahir mencakup custom model dan training loop TensorFlow, distributed training, NLP, computer vision, dan time series, dengan tugas akhir proyek time series multivariate multi-step. Gen AI dengan Microsoft Azure mencakup Azure AI Foundry (RAG, fine-tuning, prompt flow, dan evaluasi). Data Science dengan Microsoft Fabric mencakup notebook, Data Wrangler, MLflow, dan batch prediction. Cloud Practitioner Essentials mencakup dasar layanan, keamanan, dan harga AWS. Gunakan tombol panah untuk berpindah, tiap sertifikat punya tautan verifikasi sendiri.",
   },
   {
     id: "kuliah-umum-bedah-buku-transformasi-energi-2026",
