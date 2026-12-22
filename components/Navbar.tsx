@@ -51,7 +51,7 @@ export default function Navbar() {
           borderBottom: scrolled ? "1px solid var(--c-line)" : "1px solid transparent",
         }}
       >
-        <div className="mx-auto flex h-16 w-full max-w-288 items-center justify-between px-5 md:px-20">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 md:px-20">
           <Link href="/" style={{ textDecoration: "none" }}>
             <span
               style={{

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -15,7 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portofolio-website-psi-sage.vercel.app"),
+    metadataBase: new URL(SITE_URL),
   title: "Fathi Annaqi — Electrical Engineer & Machine Learning Enthusiast",
   description:
     "Portfolio Fathi Annaqi, lulusan Teknik Elektro Universitas Malikussaleh yang fokus di renewable energy, power system, dan machine learning. Lihat proyek-proyek dari power system, embedded systems, hingga deep learning.",

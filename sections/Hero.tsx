@@ -136,7 +136,7 @@ export default function Hero() {
             <span style={{ color: "var(--c-text)" }}>Electrical Engineer</span>
             <br />
             <span style={{ color: "var(--c-text-dim)", fontWeight: 500, fontSize: "clamp(20px, 1.8vw, 40px)" }}>
-              yang juga ngutak-ngatik
+              serta Enthusiat
             </span>
             <br />
             <span style={{ color: "var(--c-accent)" }}>Machine Learning</span>
@@ -179,7 +179,7 @@ export default function Hero() {
             transition={{ delay: 0.4, duration: 0.7 }}
             style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "36px" }}
           >
-            {["Power Systems", "Machine Learning", "Embedded Systems", "ESP32/Arduino", "Python"].map((skill) => (
+            {["Power Systems", "Machine Learning", "Embedded Systems", "Raspberry Pi", "Python"].map((skill) => (
               <span key={skill} style={{
                 fontSize: "13px", color: "var(--c-muted)", border: "1px solid var(--c-line)",
                 padding: "4px 10px", borderRadius: "6px", fontFamily: "monospace",
