@@ -38,7 +38,7 @@ function FeaturedCard({ cert, onOpen }: { cert: Certificate; onOpen: () => void 
       type="button"
       onClick={onOpen}
       aria-label={`Lihat sertifikat ${cert.title}`}
-      className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-white/7 bg-surface text-left transition duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)]"
+      className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-line bg-surface text-left transition duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_12px_40px_rgba(0,0,0,0.25)]"
     >
       {/* Sertifikat mengisi penuh bingkai; bagian atas yang ditampilkan */}
       <div className="relative aspect-4/3 w-full overflow-hidden bg-background">
@@ -50,16 +50,16 @@ function FeaturedCard({ cert, onOpen }: { cert: Certificate; onOpen: () => void 
           className="object-cover object-top transition-transform duration-400 group-hover:scale-105"
         />
         {pageCount > 1 && (
-          <span className="absolute top-3 right-3 rounded-full border border-white/10 bg-black/60 px-2.5 py-0.5 text-[10px] text-text-dim">
+          <span className="absolute top-3 right-3 rounded-full border border-line-strong bg-black/60 px-2.5 py-0.5 text-[13px] text-white/85">
             {pageCount} halaman
           </span>
         )}
       </div>
-      <div className="border-t border-white/6 px-4 py-3">
-        <p className="font-heading line-clamp-2 text-[13px] leading-snug font-semibold text-text">
+      <div className="border-t border-line px-4 py-3">
+        <p className="font-heading line-clamp-2 text-[15px] leading-snug font-semibold text-text">
           {cert.title}
         </p>
-        <p className="mt-1 text-[11px] text-muted">
+        <p className="mt-1 text-[13px] text-muted">
           {cert.issuer} · {cert.year}
         </p>
       </div>
@@ -77,6 +77,7 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
 
   const src = pages[page];
   const ratio = ratios[src] ?? DEFAULT_RATIO;
+
   const info = cert.pageInfo?.[page];
   const credentialId = info?.credentialId ?? cert.credentialId;
   const credentialUrl = info?.credentialUrl ?? cert.credentialUrl;
@@ -111,6 +112,9 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
     };
   }, []);
 
+  const chip =
+    "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line-strong bg-black/60 text-white/85 transition-colors hover:text-white";
+
   return (
     <motion.div
       className="fixed inset-0 z-60 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
@@ -125,7 +129,7 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
     >
       {/* Lebar kotak mengikuti rasio gambar, jadi tidak ada ruang kosong */}
       <div
-        className="relative flex max-h-[calc(100dvh-2rem)] flex-col overflow-y-auto rounded-2xl border border-white/10 bg-surface transition-[width] duration-300"
+        className="relative flex max-h-[calc(100dvh-2rem)] flex-col overflow-y-auto rounded-2xl border border-line-strong bg-surface transition-[width] duration-300"
         style={{
           width: `min(calc(100vw - 2rem), 56rem, max(20rem, calc(${IMG_MAX_VH}vh * ${ratio})))`,
         }}
@@ -136,7 +140,7 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
           type="button"
           onClick={onClose}
           aria-label="Tutup"
-          className="absolute top-3 right-3 z-10 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/60 text-text-dim transition-colors hover:text-accent"
+          className={`${chip} absolute top-3 right-3 z-10`}
         >
           <X size={18} />
         </button>
@@ -164,7 +168,7 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
                 type="button"
                 onClick={prev}
                 aria-label="Halaman sebelumnya"
-                className="absolute top-1/2 left-3 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/60 text-text-dim transition-colors hover:text-accent"
+                className={`${chip} absolute top-1/2 left-3 -translate-y-1/2`}
               >
                 <ChevronLeft size={18} />
               </button>
@@ -172,13 +176,13 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
                 type="button"
                 onClick={next}
                 aria-label="Halaman berikutnya"
-                className="absolute top-1/2 right-3 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-black/60 text-text-dim transition-colors hover:text-accent"
+                className={`${chip} absolute top-1/2 right-3 -translate-y-1/2`}
               >
                 <ChevronRight size={18} />
               </button>
               <span
                 aria-live="polite"
-                className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-black/60 px-3 py-1 text-[11px] text-text-dim"
+                className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full border border-line-strong bg-black/60 px-3 py-1 text-[14px] text-white/85"
               >
                 Halaman {page + 1} dari {pages.length}
               </span>
@@ -188,10 +192,10 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
 
         <div className="p-5">
           <h3 className="font-heading text-lg font-semibold text-text">{cert.title}</h3>
-          <p className="mt-1 text-sm text-accent">{cert.issuer}</p>
+          <p className="mt-1 text-[16px] text-accent">{cert.issuer}</p>
 
           {info?.label && (
-            <p className="mt-3 rounded-lg border border-accent/20 bg-accent/5 px-3 py-2 text-[13px] text-text">
+            <p className="mt-3 rounded-lg border border-accent/20 bg-accent/5 px-3 py-2 text-[15px] text-text">
               {hasMany && (
                 <span className="mr-2 font-mono text-accent">
                   {page + 1}/{pages.length}
@@ -201,11 +205,11 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
             </p>
           )}
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 text-[13px] text-text-dim">
+          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1 text-[15px] text-text-dim">
             <span>{cert.year}</span>
             <span>{certificateCategoryLabels[cert.category]}</span>
             {credentialId && (
-              <span className="font-mono text-xs break-all">No. {credentialId}</span>
+              <span className="font-mono text-[14px] break-all">No. {credentialId}</span>
             )}
             <a
               href={src}
@@ -213,13 +217,13 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-accent no-underline hover:underline"
             >
-              <ExternalLink size={12} />
+              <ExternalLink size={13} />
               Buka ukuran penuh
             </a>
           </div>
 
           {cert.description && (
-            <p className="mt-3 text-[13px] leading-relaxed text-text-dim">{cert.description}</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-text-dim">{cert.description}</p>
           )}
 
           {credentialUrl && (
@@ -227,7 +231,7 @@ function LightboxPanel({ cert, onClose }: { cert: Certificate; onClose: () => vo
               href={credentialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/8 px-4 py-2 text-[13px] text-accent no-underline transition-colors hover:bg-accent/15"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg border border-accent/30 bg-accent/8 px-4 py-2 text-[15px] text-accent no-underline transition-colors hover:bg-accent/15"
             >
               <ExternalLink size={14} />
               Verifikasi sertifikat
@@ -254,8 +258,8 @@ export default function Certificates() {
   const close = useCallback(() => setSelected(null), []);
 
   if (certificates.length === 0) return null;
-  const total = certificates.reduce((n, c) => n + (c.count ?? 1), 0);
 
+  const total = certificates.reduce((n, c) => n + (c.count ?? 1), 0);
   const featured = certificates.filter((c) => c.featured).slice(0, FEATURED_MAX);
   const rest = certificates.filter((c) => !featured.includes(c));
   const visibleRest = expanded ? rest : rest.slice(0, LIST_LIMIT);
@@ -265,7 +269,7 @@ export default function Certificates() {
     <SectionWrapper id="certificates">
       {/* Header */}
       <div style={{ marginBottom: "40px" }}>
-        <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
+        <p style={{ color: "var(--c-accent)", fontSize: "15px", fontFamily: "monospace", marginBottom: "8px" }}>
           Sertifikat
         </p>
         <h2
@@ -273,12 +277,12 @@ export default function Certificates() {
             fontFamily: "var(--font-space-grotesk), sans-serif",
             fontSize: "clamp(28px, 5vw, 40px)",
             fontWeight: 700,
-            color: "#EAEAEA",
+            color: "var(--c-text)",
           }}
         >
           Sertifikat & Penghargaan
         </h2>
-        <p style={{ color: "#9CA3AF", fontSize: "15px", marginTop: "12px", lineHeight: 1.65 }}>
+        <p style={{ color: "var(--c-text-dim)", fontSize: "16px", marginTop: "12px", lineHeight: 1.65 }}>
           {total} sertifikat dari kursus, kompetisi, magang, dan kegiatan organisasi.
           Klik untuk melihat versi lengkapnya.
         </p>
@@ -297,8 +301,8 @@ export default function Certificates() {
       {rest.length > 0 && (
         <div style={{ marginTop: featured.length > 0 ? "48px" : 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px" }}>
-            <div style={{ width: "3px", height: "20px", background: "#22C55E", borderRadius: "2px" }} />
-            <p style={{ fontSize: "12px", color: "#22C55E", fontFamily: "monospace", letterSpacing: "0.08em" }}>
+            <div style={{ width: "3px", height: "20px", background: "var(--c-accent)", borderRadius: "2px" }} />
+            <p style={{ fontSize: "14px", color: "var(--c-accent)", fontFamily: "monospace", letterSpacing: "0.08em" }}>
               SERTIFIKAT LAINNYA
             </p>
           </div>
@@ -310,13 +314,13 @@ export default function Certificates() {
                 type="button"
                 onClick={() => setSelected(cert)}
                 aria-label={`Lihat sertifikat ${cert.title}`}
-                className="flex w-full cursor-pointer flex-col items-start gap-1 border-l-2 border-l-accent/20 px-4 py-3.5 text-left transition-colors duration-200 odd:bg-white/2 hover:border-l-accent hover:bg-accent/5 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-4 md:px-5 md:py-4"
+                className="flex w-full cursor-pointer flex-col items-start gap-1 border-l-2 border-l-accent/20 px-4 py-3.5 text-left transition-colors duration-200 odd:bg-faint hover:border-l-accent hover:bg-accent/5 md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-4 md:px-5 md:py-4"
               >
                 <div>
-                  <p className="font-heading text-sm font-semibold text-text">{cert.title}</p>
-                  <p className="mt-0.5 text-[13px] text-muted">{cert.issuer}</p>
+                  <p className="font-heading text-[16px] font-semibold text-text">{cert.title}</p>
+                  <p className="mt-0.5 text-[15px] text-muted">{cert.issuer}</p>
                 </div>
-                <div className="flex items-center gap-4 text-[12px] md:justify-end">
+                <div className="flex items-center gap-4 text-[14px] md:justify-end">
                   <span className="font-mono text-accent">{cert.year}</span>
                   <span className="text-muted">{certificateCategoryLabels[cert.category]}</span>
                   <Maximize2 size={13} className="text-text-dim" aria-hidden="true" />
@@ -329,7 +333,7 @@ export default function Certificates() {
             <button
               type="button"
               onClick={() => setExpanded(!expanded)}
-              className="mt-3 flex cursor-pointer items-center gap-1.5 border-none bg-transparent px-5 py-2 font-mono text-[13px] tracking-wider text-accent"
+              className="mt-3 flex cursor-pointer items-center gap-1.5 border-none bg-transparent px-5 py-2 font-mono text-[15px] tracking-wider text-accent"
             >
               {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
               {expanded ? "Sembunyikan" : `Lihat ${rest.length - LIST_LIMIT} sertifikat lainnya`}

@@ -37,7 +37,7 @@ export default function About() {
     <SectionWrapper id="about">
       {/* Header: membentang di atas kedua kolom */}
       <div style={{ marginBottom: "24px" }}>
-        <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
+        <p style={{ color: "var(--c-accent)", fontSize: "14px", fontFamily: "monospace", marginBottom: "8px" }}>
           /Tentang
         </p>
         <h2
@@ -45,7 +45,7 @@ export default function About() {
             fontFamily: "var(--font-space-grotesk), sans-serif",
             fontSize: "clamp(28px, 5vw, 40px)",
             fontWeight: 700,
-            color: "#EAEAEA",
+            color: "var(--c-text)",
           }}
         >
           About Me
@@ -56,7 +56,7 @@ export default function About() {
         {/* Kiri: paragraf */}
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           {paragraphs.map((text, i) => (
-            <p key={i} style={{ fontSize: "15px", color: "#9CA3AF", lineHeight: 1.75 }}>
+            <p key={i} style={{ fontSize: "16px", color: "var(--c-text-dim)", lineHeight: 1.75 }}>
               {text}
             </p>
           ))}
@@ -75,16 +75,16 @@ export default function About() {
               <h3
                 style={{
                   fontFamily: "var(--font-space-grotesk), sans-serif",
-                  fontSize: "15px",
+                  fontSize: "16px",
                   fontWeight: 600,
-                  color: "#EAEAEA",
+                  color: "var(--c-text)",
                   marginBottom: "12px",
                   display: "flex",
                   alignItems: "center",
                   gap: "10px",
                 }}
               >
-                <span style={{ width: "16px", height: "1px", background: "#22C55E", display: "inline-block" }} />
+                <span style={{ width: "16px", height: "1px", background: "var(--c-accent)", display: "inline-block" }} />
                 {category}
               </h3>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
@@ -92,10 +92,10 @@ export default function About() {
                   <span
                     key={skill}
                     style={{
-                      fontSize: "13px",
-                      color: "#9CA3AF",
-                      background: "#141414",
-                      border: "1px solid rgba(255,255,255,0.07)",
+                      fontSize: "14px",
+                      color: "var(--c-text-dim)",
+                      background: "var(--c-surface)",
+                      border: "1px solid var(--c-line)",
                       padding: "6px 12px",
                       borderRadius: "8px",
                     }}

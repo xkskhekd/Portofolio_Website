@@ -39,16 +39,16 @@ function PhotoBlock({ className }: { className?: string }) {
       />
       <div style={{
         position: "absolute", bottom: 0, left: 0, right: 0, height: "100px",
-        background: "linear-gradient(to top, #0B0B0B, transparent)",
+        background: "linear-gradient(to top, var(--c-bg), transparent)",
         borderRadius: "0 0 24px 24px", zIndex: 1,
       }} />
       <div style={{
         position: "absolute", bottom: "20px", left: "50%", transform: "translateX(-50%)",
-        background: "rgba(11,11,11,0.85)", border: "1px solid rgba(34,197,94,0.25)",
+        background: "color-mix(in srgb, var(--c-bg) 85%, transparent)", border: "1px solid rgba(34,197,94,0.25)",
         backdropFilter: "blur(8px)", borderRadius: "999px", padding: "6px 16px",
         zIndex: 2, whiteSpace: "nowrap",
       }}>
-        <span style={{ fontSize: "11px", color: "#22C55E", fontFamily: "monospace" }}>
+        <span style={{ fontSize: "12px", color: "var(--c-accent)", fontFamily: "monospace" }}>
           EE + ML Engineer
         </span>
       </div>
@@ -73,7 +73,7 @@ export default function Hero() {
       {/* Background grid */}
       <div style={{
         position: "absolute", inset: 0, opacity: 0.03,
-        backgroundImage: "linear-gradient(#22C55E 1px, transparent 1px), linear-gradient(90deg, #22C55E 1px, transparent 1px)",
+        backgroundImage: "linear-gradient(var(--c-accent) 1px, transparent 1px), linear-gradient(90deg, var(--c-accent) 1px, transparent 1px)",
         backgroundSize: "60px 60px", pointerEvents: "none",
       }} />
 
@@ -106,11 +106,11 @@ export default function Hero() {
           >
             <div style={{
               display: "inline-flex", alignItems: "center", gap: "8px",
-              background: "#141414", border: "1px solid rgba(34,197,94,0.25)",
+              background: "var(--c-surface)", border: "1px solid rgba(34,197,94,0.25)",
               padding: "8px 16px", borderRadius: "999px",
             }}>
-              <span style={{ width: "8px", height: "8px", background: "#22C55E", borderRadius: "50%" }} />
-              <span style={{ fontSize: "13px", color: "#22C55E" }}>Open to Opportunities</span>
+              <span style={{ width: "8px", height: "8px", background: "var(--c-accent)", borderRadius: "50%" }} />
+              <span style={{ fontSize: "14px", color: "var(--c-accent)" }}>Open to Opportunities</span>
             </div>
           </motion.div>
 
@@ -118,7 +118,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0, duration: 0.7 }}
-            style={{ fontSize: "14px", color: "#FFFFFF", fontFamily: "monospace", marginBottom: "20px", letterSpacing: "0.05em" }}
+            style={{ fontSize: "15px", color: "var(--c-text)", fontFamily: "monospace", marginBottom: "20px", letterSpacing: "0.05em" }}
           >
             Hello World, Saya Fathi Annaqi
           </motion.p>
@@ -133,13 +133,13 @@ export default function Hero() {
               fontWeight: 700, lineHeight: 1.0, letterSpacing: "-0.02em", marginBottom: "0px",
             }}
           >
-            <span style={{ color: "#EAEAEA" }}>Electrical Engineer</span>
+            <span style={{ color: "var(--c-text)" }}>Electrical Engineer</span>
             <br />
-            <span style={{ color: "#9CA3AF", fontWeight: 500, fontSize: "clamp(20px, 1.8vw, 40px)" }}>
+            <span style={{ color: "var(--c-text-dim)", fontWeight: 500, fontSize: "clamp(20px, 1.8vw, 40px)" }}>
               yang juga ngutak-ngatik
             </span>
             <br />
-            <span style={{ color: "#22C55E" }}>Machine Learning</span>
+            <span style={{ color: "var(--c-accent)" }}>Machine Learning</span>
           </motion.h1>
 
           {/* Foto khusus HP: setelah headline, sebelum bio */}
@@ -159,15 +159,15 @@ export default function Hero() {
               gap: "12px",
             }}
           >
-            <p style={{ fontSize: "15px", color: "#9CA3AF", lineHeight: 1.75 }}>
+            <p style={{ fontSize: "16px", color: "var(--c-text-dim)", lineHeight: 1.75 }}>
               Saya suka membangun sistem yang benar-benar bekerja, dari panel
               listrik sampai model prediksi.
             </p>
-            <p style={{ fontSize: "15px", color: "#9CA3AF", lineHeight: 1.75 }}>
+            <p style={{ fontSize: "16px", color: "var(--c-text-dim)", lineHeight: 1.75 }}>
               Lulusan Teknik Elektro yang aktif di dunia AI dan embedded
               systems.
             </p>
-            <p style={{ fontSize: "14px", color: "#6B7280", lineHeight: 1.75 }}>
+            <p style={{ fontSize: "15px", color: "var(--c-muted)", lineHeight: 1.75 }}>
               Ini portofolio saya sebagai Electrical Engineer &amp; Machine
               Learning enthusiast.
             </p>
@@ -181,7 +181,7 @@ export default function Hero() {
           >
             {["Power Systems", "Machine Learning", "Embedded Systems", "ESP32/Arduino", "Python"].map((skill) => (
               <span key={skill} style={{
-                fontSize: "12px", color: "#6B7280", border: "1px solid rgba(255,255,255,0.07)",
+                fontSize: "13px", color: "var(--c-muted)", border: "1px solid var(--c-line)",
                 padding: "4px 10px", borderRadius: "6px", fontFamily: "monospace",
               }}>
                 {skill}
@@ -196,8 +196,8 @@ export default function Hero() {
             style={{ display: "flex", gap: "12px", alignItems: "center", flexWrap: "wrap" }}
           >
             <a href="/CV_Fathi_Annaqi.pdf" download="CV_Fathi_Annaqi.pdf" style={{
-              display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "14px",
-              color: "#0B0B0B", background: "#22C55E", padding: "10px 20px",
+              display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "15px",
+              color: "var(--c-bg)", background: "var(--c-accent)", padding: "10px 20px",
               borderRadius: "8px", textDecoration: "none", fontWeight: 600,
             }}>
               <Download size={15} />
@@ -210,8 +210,8 @@ export default function Hero() {
                 document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
               }}
               style={{
-                display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "14px",
-                color: "#6B7280", textDecoration: "none", padding: "10px 4px", cursor: "pointer",
+                display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "15px",
+                color: "var(--c-muted)", textDecoration: "none", padding: "10px 4px", cursor: "pointer",
               }}
             >
               Lihat proyek saya
@@ -236,7 +236,7 @@ export default function Hero() {
           flexDirection: "column", alignItems: "center", gap: "8px",
         }}
       >
-        <span style={{ fontSize: "11px", color: "#6B7280", letterSpacing: "0.1em" }}>scroll</span>
+        <span style={{ fontSize: "12px", color: "var(--c-muted)", letterSpacing: "0.1em" }}>scroll</span>
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ repeat: Infinity, duration: 1.5 }}

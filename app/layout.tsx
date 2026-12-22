@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://portofolio-website-psi-sage.vercel.app"),
   title: "Fathi Annaqi — Electrical Engineer & Machine Learning Enthusiast",
   description:
-      "Portfolio Fathi Annaqi: proyek power system, embedded systems, dan machine learning dari lulusan Teknik Elektro Universitas Malikussaleh.",
+    "Portfolio Fathi Annaqi, lulusan Teknik Elektro Universitas Malikussaleh yang fokus di renewable energy, power system, dan machine learning. Lihat proyek-proyek dari power system, embedded systems, hingga deep learning.",
   keywords: [
     "Fathi Annaqi",
     "Electrical Engineer",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     "Renewable Energy",
     "Power System",
     "Embedded Systems",
-    "ESP32",
+    "Raspberry Pi",
     "Deep Learning",
     "Universitas Malikussaleh",
     "Portfolio Teknik Elektro",
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Fathi Annaqi — Electrical Engineer & Machine Learning Enthusiast",
     description:
-      "Portfolio Fathi Annaqi: proyek power system, embedded systems, dan machine learning dari mahasiswa Teknik Elektro Universitas Malikussaleh.",
+      "Portfolio Fathi Annaqi: proyek power system, embedded systems, dan machine learning dari lulusan Teknik Elektro Universitas Malikussaleh.",
     type: "website",
     locale: "id_ID",
     images: ["/images/photoss.png"],
@@ -54,20 +54,21 @@ export const metadata: Metadata = {
   },
 };
 
+// Jalan sebelum halaman digambar: pasang tema yang tersimpan (bawaan: gelap)
+const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t="dark"}var d=document.documentElement;d.setAttribute("data-theme",t);d.style.colorScheme=t}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className="scroll-smooth">
+    <html lang="id" className="scroll-smooth" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body
         className={`${spaceGrotesk.variable} ${inter.variable} font-body bg-background text-text antialiased`}
-        style={{
-          background: "#0B0B0B",
-          color: "#EAEAEA",
-          fontFamily: "var(--font-inter), sans-serif",
-        }}
       >
         {children}
       </body>

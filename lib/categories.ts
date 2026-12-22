@@ -16,7 +16,7 @@ export const categories: Record<CategoryKey, CategoryStyle> = {
   electrical: {
     label: "Electrical Engineering",
     shortLabel: "Electrical",
-    color: "#FACC15",
+    color: "var(--cat-electrical)",
     badgeBg: "rgba(250,204,21,0.08)",
     badgeBorder: "rgba(250,204,21,0.25)",
     rowBg: "rgba(250,204,21,0.06)",
@@ -27,7 +27,7 @@ export const categories: Record<CategoryKey, CategoryStyle> = {
   ml: {
     label: "Machine Learning",
     shortLabel: "ML",
-    color: "#60A5FA",
+    color: "var(--cat-ml)",
     badgeBg: "rgba(96,165,250,0.08)",
     badgeBorder: "rgba(96,165,250,0.25)",
     rowBg: "rgba(96,165,250,0.06)",
@@ -38,7 +38,7 @@ export const categories: Record<CategoryKey, CategoryStyle> = {
   other: {
     label: "Other Projects",
     shortLabel: "Other",
-    color: "#C084FC",
+    color: "var(--cat-other)",
     badgeBg: "rgba(192,132,252,0.08)",
     badgeBorder: "rgba(192,132,252,0.25)",
     rowBg: "rgba(192,132,252,0.06)",
@@ -53,7 +53,7 @@ export const categoryOrder: CategoryKey[] = ["electrical", "ml", "other"];
 const fallbackCategory: CategoryStyle = {
   label: "Other",
   shortLabel: "Other",
-  color: "#9CA3AF",
+  color: "var(--c-text-dim)",
   badgeBg: "rgba(156,163,175,0.08)",
   badgeBorder: "rgba(156,163,175,0.25)",
   rowBg: "rgba(156,163,175,0.06)",

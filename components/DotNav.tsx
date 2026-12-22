@@ -62,7 +62,7 @@ export default function DotNav() {
             transition: "all 0.3s",
             width: active === id ? "10px" : "6px",
             height: active === id ? "10px" : "6px",
-            background: active === id ? "#22C55E" : "rgba(255,255,255,0.2)",
+            background: active === id ? "var(--c-accent)" : "var(--c-line-strong)",
             boxShadow: active === id ? "0 0 8px rgba(34,197,94,0.6)" : "none",
           }} />
         </button>

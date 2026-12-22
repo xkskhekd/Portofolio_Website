@@ -25,7 +25,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
       <Link
         href={`/projects/${project.slug}`}
         tabIndex={project.hidden ? -1 : undefined}
-        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/7 bg-surface no-underline transition duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_12px_40px_rgba(0,0,0,0.4)]"
+        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface no-underline transition duration-300 hover:-translate-y-1 hover:border-accent/35 hover:shadow-[0_12px_40px_rgba(0,0,0,0.25)]"
       >
         {/* Gambar: rasio tetap, jadi semua kartu sama tinggi */}
         <div className="relative aspect-16/10 w-full overflow-hidden">
@@ -36,10 +36,30 @@ export default function ProjectCard({ project, index }: { project: Project; inde
             sizes="(max-width: 768px) 100vw, 380px"
             className="object-cover transition-transform duration-400 group-hover:scale-105"
           />
+          {/* Gradasi bawah menyatu dengan warna kartu di kedua tema */}
           <div
             className="absolute inset-0"
-            style={{ background: "linear-gradient(to bottom, transparent 55%, rgba(20,20,20,0.7) 100%)" }}
+            style={{
+              background:
+                "linear-gradient(to bottom, transparent 55%, color-mix(in srgb, var(--c-surface) 70%, transparent) 100%)",
+            }}
           />
+        </div>
+
+        {/* Judul + petunjuk klik */}
+        <div className="flex flex-1 flex-col p-5">
+          <h3 className="font-heading line-clamp-3 text-[16px] leading-snug font-semibold text-text">
+            {project.title}
+          </h3>
+
+          <div className="mt-auto flex items-center gap-1.5 pt-4 text-[13px] text-accent">
+            <span>Lihat detail</span>
+            <ArrowRight
+              size={14}
+              className="transition-transform duration-300 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </div>
         </div>
       </Link>
     </motion.div>

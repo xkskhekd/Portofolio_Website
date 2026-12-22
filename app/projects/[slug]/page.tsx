@@ -42,15 +42,15 @@ function Section({ title, children }: { title: string; children: React.ReactNode
           fontFamily: "var(--font-space-grotesk), sans-serif",
           fontSize: "clamp(19px, 3vw, 22px)",
           fontWeight: 700,
-          color: "#EAEAEA",
+          color: "var(--c-text)",
           marginBottom: "16px",
           paddingBottom: "12px",
-          borderBottom: "1px solid rgba(255,255,255,0.07)",
+          borderBottom: "1px solid var(--c-line)",
         }}
       >
         {title}
       </h2>
-      <p style={{ fontSize: "clamp(14px, 2vw, 16px)", color: "#9CA3AF", lineHeight: 1.85 }}>
+      <p style={{ fontSize: "clamp(14px, 2vw, 16px)", color: "var(--c-text-dim)", lineHeight: 1.85 }}>
         {children}
       </p>
     </div>
@@ -71,16 +71,16 @@ export default async function ProjectPage({ params }: Props) {
   const heroIsPlaceholder = isPlaceholderImage(heroImage);
 
   return (
-    <div style={{ minHeight: "100vh", background: "#0B0B0B", color: "#EAEAEA" }}>
+    <div style={{ minHeight: "100vh", background: "var(--c-bg)", color: "var(--c-text)" }}>
 
       {/* Top bar */}
-      <div style={{ borderBottom: "1px solid rgba(255,255,255,0.05)", padding: "16px 0" }}>
+      <div style={{ borderBottom: "1px solid var(--c-line)", padding: "16px 0" }}>
         <div style={{ maxWidth: "900px", margin: "0 auto", padding: "0 20px", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "8px" }}>
-          <Link href="/#projects" style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "#6B7280", textDecoration: "none", fontSize: "13px" }}>
+          <Link href="/#projects" style={{ display: "inline-flex", alignItems: "center", gap: "6px", color: "var(--c-muted)", textDecoration: "none", fontSize: "14px" }}>
             <ArrowLeft size={14} />
             Kembali ke Proyek
           </Link>
-          <span style={{ fontSize: "11px", color: "#6B7280", fontFamily: "monospace" }}>
+          <span style={{ fontSize: "12px", color: "var(--c-muted)", fontFamily: "monospace" }}>
             {project.publishedAt}
           </span>
         </div>
@@ -89,26 +89,26 @@ export default async function ProjectPage({ params }: Props) {
       {/* Article header */}
       <div style={{ maxWidth: "900px", margin: "0 auto", padding: "40px 20px 0" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "20px", flexWrap: "wrap" }}>
-          <span style={{ fontSize: "11px", fontWeight: 600, color: cat.color, background: cat.badgeBg, border: `1px solid ${cat.badgeBorder}`, borderRadius: "4px", padding: "3px 10px", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+          <span style={{ fontSize: "12px", fontWeight: 600, color: cat.color, background: cat.badgeBg, border: `1px solid ${cat.badgeBorder}`, borderRadius: "4px", padding: "3px 10px", letterSpacing: "0.08em", textTransform: "uppercase" }}>
             {project.categoryLabel}
           </span>
-          <span style={{ color: "rgba(255,255,255,0.15)", fontSize: "12px" }}>|</span>
-          <span style={{ fontSize: "12px", color: "#6B7280", fontFamily: "monospace" }}>{project.publishedAt}</span>
-          <span style={{ color: "rgba(255,255,255,0.15)", fontSize: "12px" }}>|</span>
-          <span style={{ fontSize: "12px", color: "#6B7280" }}>Fathi Annaqi</span>
+          <span style={{ color: "var(--c-line-strong)", fontSize: "13px" }}>|</span>
+          <span style={{ fontSize: "13px", color: "var(--c-muted)", fontFamily: "monospace" }}>{project.publishedAt}</span>
+          <span style={{ color: "var(--c-line-strong)", fontSize: "13px" }}>|</span>
+          <span style={{ fontSize: "13px", color: "var(--c-muted)" }}>Fathi Annaqi</span>
         </div>
 
-        <h1 style={{ fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "clamp(26px, 6vw, 48px)", fontWeight: 700, color: "#EAEAEA", lineHeight: 1.15, letterSpacing: "-0.02em", marginBottom: "20px" }}>
+        <h1 style={{ fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "clamp(26px, 6vw, 48px)", fontWeight: 700, color: "var(--c-text)", lineHeight: 1.15, letterSpacing: "-0.02em", marginBottom: "20px" }}>
           {project.title}
         </h1>
 
-        <p style={{ fontSize: "clamp(15px, 2vw, 18px)", color: "#9CA3AF", lineHeight: 1.7, marginBottom: "32px", borderLeft: "3px solid #22C55E", paddingLeft: "16px", fontStyle: "italic" }}>
+        <p style={{ fontSize: "clamp(15px, 2vw, 18px)", color: "var(--c-text-dim)", lineHeight: 1.7, marginBottom: "32px", borderLeft: "3px solid var(--c-accent)", paddingLeft: "16px", fontStyle: "italic" }}>
           {project.description}
         </p>
 
         <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "40px" }}>
           {project.tech.map((t, i) => (
-            <span key={`${t}-${i}`} style={{ fontSize: "11px", fontFamily: "monospace", color: "#9CA3AF", background: "#141414", border: "1px solid rgba(255,255,255,0.07)", padding: "4px 10px", borderRadius: "4px" }}>
+            <span key={`${t}-${i}`} style={{ fontSize: "12px", fontFamily: "monospace", color: "var(--c-text-dim)", background: "var(--c-surface)", border: "1px solid var(--c-line)", padding: "4px 10px", borderRadius: "4px" }}>
               {t}
             </span>
           ))}
@@ -117,7 +117,7 @@ export default async function ProjectPage({ params }: Props) {
 
       {/* Hero image */}
       <div style={{ maxWidth: "900px", margin: "0 auto", padding: "0 20px 40px" }}>
-        <div style={{ position: "relative", width: "100%", height: "clamp(220px, 55vw, 480px)", borderRadius: "12px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.07)" }}>
+        <div style={{ position: "relative", width: "100%", height: "clamp(220px, 55vw, 480px)", borderRadius: "12px", overflow: "hidden", border: "1px solid var(--c-line)" }}>
           <Image
             src={heroImage}
             alt={heroIsPlaceholder ? "Dokumentasi belum tersedia" : project.title}
@@ -130,7 +130,7 @@ export default async function ProjectPage({ params }: Props) {
             <>
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to top, rgba(11,11,11,0.6) 0%, transparent 50%)" }} />
               <div style={{ position: "absolute", bottom: "16px", left: "16px" }}>
-                <span style={{ fontSize: "11px", color: "rgba(255,255,255,0.5)", fontFamily: "monospace" }}>
+                <span style={{ fontSize: "12px", color: "rgba(255,255,255,0.5)", fontFamily: "monospace" }}>
                   Fig. 1 — {project.title}
                 </span>
               </div>
@@ -141,9 +141,9 @@ export default async function ProjectPage({ params }: Props) {
 
       {/* Result highlight */}
       <div style={{ maxWidth: "900px", margin: "0 auto", padding: "0 20px 48px" }}>
-        <div style={{ background: "rgba(34,197,94,0.04)", border: "1px solid rgba(34,197,94,0.15)", borderLeft: "4px solid #22C55E", borderRadius: "0 8px 8px 0", padding: "18px 20px" }}>
-          <p style={{ fontSize: "11px", color: "#22C55E", fontFamily: "monospace", marginBottom: "8px", letterSpacing: "0.1em" }}>HASIL UTAMA</p>
-          <p style={{ fontSize: "clamp(15px, 2vw, 17px)", color: "#EAEAEA", fontWeight: 500, lineHeight: 1.5 }}>{project.result}</p>
+        <div style={{ background: "rgba(34,197,94,0.04)", border: "1px solid rgba(34,197,94,0.15)", borderLeft: "4px solid var(--c-accent)", borderRadius: "0 8px 8px 0", padding: "18px 20px" }}>
+          <p style={{ fontSize: "12px", color: "var(--c-accent)", fontFamily: "monospace", marginBottom: "8px", letterSpacing: "0.1em" }}>HASIL UTAMA</p>
+          <p style={{ fontSize: "clamp(15px, 2vw, 17px)", color: "var(--c-text)", fontWeight: 500, lineHeight: 1.5 }}>{project.result}</p>
         </div>
       </div>
 
@@ -155,7 +155,7 @@ export default async function ProjectPage({ params }: Props) {
         {/* Inline image 1 — hanya tampil kalau gambar kedua ada */}
         {detailImage && !isPlaceholderImage(detailImage) && (
           <div style={{ marginBottom: "48px" }}>
-            <div style={{ borderRadius: "8px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.07)", background: "#0B0B0B", display: "flex", justifyContent: "center" }}>
+            <div style={{ borderRadius: "8px", overflow: "hidden", border: "1px solid var(--c-line)", background: "var(--c-bg)", display: "flex", justifyContent: "center" }}>
               <Image
                 src={detailImage}
                 alt={`${project.title} — detail implementasi`}
@@ -165,7 +165,7 @@ export default async function ProjectPage({ params }: Props) {
                 style={{ width: "100%", height: "auto", display: "block" }}
               />
             </div>
-            <p style={{ fontSize: "12px", color: "#6B7280", marginTop: "10px", fontFamily: "monospace", textAlign: "center" }}>
+            <p style={{ fontSize: "13px", color: "var(--c-muted)", marginTop: "10px", fontFamily: "monospace", textAlign: "center" }}>
               Fig. 2 — Detail implementasi {project.title}
             </p>
           </div>
@@ -178,7 +178,7 @@ export default async function ProjectPage({ params }: Props) {
         {/* Inline image 2 — hanya tampil kalau gambar ketiga ada */}
         {resultImage && !isPlaceholderImage(resultImage) && (
           <div style={{ marginBottom: "48px" }}>
-            <div style={{ borderRadius: "8px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.07)", background: "#0B0B0B", display: "flex", justifyContent: "center" }}>
+            <div style={{ borderRadius: "8px", overflow: "hidden", border: "1px solid var(--c-line)", background: "var(--c-bg)", display: "flex", justifyContent: "center" }}>
               <Image
                 src={resultImage}
                 alt={`${project.title} — hasil akhir`}
@@ -188,7 +188,7 @@ export default async function ProjectPage({ params }: Props) {
                 style={{ width: "100%", height: "auto", display: "block" }}
               />
             </div>
-            <p style={{ fontSize: "12px", color: "#6B7280", marginTop: "10px", fontFamily: "monospace", textAlign: "center" }}>
+            <p style={{ fontSize: "13px", color: "var(--c-muted)", marginTop: "10px", fontFamily: "monospace", textAlign: "center" }}>
               Fig. 3 — Hasil akhir {project.title}
             </p>
           </div>

@@ -22,12 +22,12 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="py-8 px-6 border-t border-white/5">
+      <footer className="py-8 px-6 border-t border-line">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
-          <p className="text-muted text-sm font-body">
+          <p className="text-muted text-[15px] font-body">
             © 2026 Fathi Annaqi · Built with Next.js & Tailwind
           </p>
-          <p className="text-muted text-xs font-mono">
+          <p className="text-muted text-[13px] font-mono">
             Electrical Engineer + Machine Learning
           </p>
         </div>

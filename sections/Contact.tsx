@@ -7,20 +7,20 @@ import SectionWrapper from "@/components/SectionWrapper";
 
 const inputStyle: React.CSSProperties = {
   width: "100%",
-  background: "#0B0B0B",
-  border: "1px solid rgba(255,255,255,0.12)",
+  background: "var(--c-bg)",
+  border: "1px solid var(--c-line-strong)",
   borderRadius: "10px",
   padding: "12px 16px",
-  fontSize: "14px",
-  color: "#EAEAEA",
+  fontSize: "15px",
+  color: "var(--c-text)",
   outline: "none",
   fontFamily: "inherit",
 };
 
 const labelStyle: React.CSSProperties = {
   display: "block",
-  fontSize: "13px",
-  color: "#9CA3AF",
+  fontSize: "14px",
+  color: "var(--c-text-dim)",
   marginBottom: "8px",
 };
 
@@ -29,8 +29,8 @@ const cardStyle: React.CSSProperties = {
   alignItems: "center",
   gap: "16px",
   padding: "16px",
-  background: "#0B0B0B",
-  border: "1px solid rgba(255,255,255,0.07)",
+  background: "var(--c-bg)",
+  border: "1px solid var(--c-line)",
   borderRadius: "12px",
   textDecoration: "none",
 };
@@ -81,7 +81,7 @@ export default function Contact() {
     <SectionWrapper id="contact">
       {/* Header: membentang di atas kedua kolom */}
       <div style={{ marginBottom: "16px" }}>
-        <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
+        <p style={{ color: "var(--c-accent)", fontSize: "14px", fontFamily: "monospace", marginBottom: "8px" }}>
           /Kontak
         </p>
         <h2
@@ -89,7 +89,7 @@ export default function Contact() {
             fontFamily: "var(--font-space-grotesk), sans-serif",
             fontSize: "clamp(28px, 5vw, 40px)",
             fontWeight: 700,
-            color: "#EAEAEA",
+            color: "var(--c-text)",
           }}
         >
           Mari Berkolaborasi
@@ -101,8 +101,8 @@ export default function Contact() {
         <div>
           <p
             style={{
-              fontSize: "15px",
-              color: "#9CA3AF",
+              fontSize: "16px",
+              color: "var(--c-text-dim)",
               lineHeight: 1.7,
               marginBottom: "40px",
               maxWidth: "400px",
@@ -120,11 +120,11 @@ export default function Contact() {
               style={cardStyle}
             >
               <div style={iconBoxStyle}>
-                <Mail size={16} color="#22C55E" />
+                <Mail size={16} color="var(--c-accent)" />
               </div>
               <div>
-                <p style={{ fontSize: "11px", color: "#6B7280", marginBottom: "2px" }}>Email</p>
-                <p style={{ fontSize: "14px", color: "#EAEAEA" }}>fathiannaqi3@gmail.com</p>
+                <p style={{ fontSize: "12px", color: "var(--c-muted)", marginBottom: "2px" }}>Email</p>
+                <p style={{ fontSize: "15px", color: "var(--c-text)" }}>fathiannaqi3@gmail.com</p>
               </div>
             </a>
 
@@ -135,11 +135,11 @@ export default function Contact() {
               style={cardStyle}
             >
               <div style={iconBoxStyle}>
-                <Linkedin size={16} color="#22C55E" />
+                <Linkedin size={16} color="var(--c-accent)" />
               </div>
               <div>
-                <p style={{ fontSize: "11px", color: "#6B7280", marginBottom: "2px" }}>LinkedIn</p>
-                <p style={{ fontSize: "14px", color: "#EAEAEA" }}>Fathi Annaqi</p>
+                <p style={{ fontSize: "12px", color: "var(--c-muted)", marginBottom: "2px" }}>LinkedIn</p>
+                <p style={{ fontSize: "15px", color: "var(--c-text)" }}>Fathi Annaqi</p>
               </div>
             </a>
 
@@ -150,11 +150,11 @@ export default function Contact() {
               style={cardStyle}
             >
               <div style={iconBoxStyle}>
-                <Github size={16} color="#22C55E" />
+                <Github size={16} color="var(--c-accent)" />
               </div>
               <div>
-                <p style={{ fontSize: "11px", color: "#6B7280", marginBottom: "2px" }}>GitHub</p>
-                <p style={{ fontSize: "14px", color: "#EAEAEA" }}>xkskhekd</p>
+                <p style={{ fontSize: "12px", color: "var(--c-muted)", marginBottom: "2px" }}>GitHub</p>
+                <p style={{ fontSize: "15px", color: "var(--c-text)" }}>xkskhekd</p>
               </div>
             </a>
 
@@ -170,19 +170,19 @@ export default function Contact() {
                   height="16"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#22C55E"
+                  stroke="var(--c-accent)"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 >
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
                   <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="#22C55E" stroke="none" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="var(--c-accent)" stroke="none" />
                 </svg>
               </div>
               <div>
-                <p style={{ fontSize: "11px", color: "#6B7280", marginBottom: "2px" }}>Instagram</p>
-                <p style={{ fontSize: "14px", color: "#EAEAEA" }}>xkskhekd</p>
+                <p style={{ fontSize: "12px", color: "var(--c-muted)", marginBottom: "2px" }}>Instagram</p>
+                <p style={{ fontSize: "15px", color: "var(--c-text)" }}>xkskhekd</p>
               </div>
             </a>
           </div>
@@ -250,11 +250,11 @@ export default function Contact() {
                 alignItems: "center",
                 justifyContent: "center",
                 gap: "8px",
-                background: status === "sent" ? "#16A34A" : "#22C55E",
-                color: "#0B0B0B",
+                background: status === "sent" ? "var(--c-accent-dim)" : "var(--c-accent)",
+                color: "var(--c-bg)",
                 fontFamily: "var(--font-space-grotesk), sans-serif",
                 fontWeight: 600,
-                fontSize: "15px",
+                fontSize: "16px",
                 padding: "14px 24px",
                 borderRadius: "10px",
                 border: "none",
@@ -270,7 +270,7 @@ export default function Contact() {
             </button>
 
             {status === "error" && (
-              <p role="alert" style={{ fontSize: "13px", color: "#F87171" }}>
+              <p role="alert" style={{ fontSize: "14px", color: "var(--c-danger)" }}>
                 Pesan gagal terkirim. Periksa koneksi Anda lalu coba lagi, atau
                 hubungi lewat email di samping.
               </p>

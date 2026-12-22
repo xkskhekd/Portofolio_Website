@@ -108,26 +108,26 @@ const experiences = [
 const typeConfig = {
   electrical: {
     label: "Electrical",
-    color: "#FACC15",
+    color: "var(--cat-electrical)",
     bg: "rgba(250,204,21,0.1)",
     border: "rgba(250,204,21,0.3)",
-    dot: "#FACC15",
+    dot: "var(--cat-electrical)",
   },
   programmer: {
     label: "Programming",
-    color: "#60A5FA",
+    color: "var(--cat-ml)",
     bg: "rgba(96,165,250,0.1)",
     border: "rgba(96,165,250,0.3)",
-    dot: "#60A5FA",
+    dot: "var(--cat-ml)",
   },
 };
 
 export default function Experience() {
   return (
-    <SectionWrapper id="experience" style={{ background: "rgba(20,20,20,0.4)" }}>
+    <SectionWrapper id="experience" style={{ background: "color-mix(in srgb, var(--c-surface) 40%, transparent)" }}>
       {/* Header */}
       <div style={{ marginBottom: "48px" }}>
-        <p style={{ color: "#22C55E", fontSize: "13px", fontFamily: "monospace", marginBottom: "8px" }}>
+        <p style={{ color: "var(--c-accent)", fontSize: "14px", fontFamily: "monospace", marginBottom: "8px" }}>
           /Pengalaman
         </p>
         <h2
@@ -135,7 +135,7 @@ export default function Experience() {
             fontFamily: "var(--font-space-grotesk), sans-serif",
             fontSize: "clamp(28px, 5vw, 40px)",
             fontWeight: 700,
-            color: "#EAEAEA",
+            color: "var(--c-text)",
             marginBottom: "16px",
           }}
         >
@@ -152,7 +152,7 @@ export default function Experience() {
                 background: cfg.dot,
                 display: "inline-block",
               }} />
-              <span style={{ fontSize: "13px", color: "#9CA3AF" }}>{cfg.label}</span>
+              <span style={{ fontSize: "14px", color: "var(--c-text-dim)" }}>{cfg.label}</span>
             </div>
           ))}
         </div>
@@ -169,7 +169,7 @@ export default function Experience() {
             top: 0,
             bottom: 0,
             width: "1px",
-            background: "linear-gradient(to bottom, #22C55E, rgba(34,197,94,0.1))",
+            background: "linear-gradient(to bottom, var(--c-accent), rgba(34,197,94,0.1))",
           }}
         />
 
@@ -192,7 +192,7 @@ export default function Experience() {
                     height: "12px",
                     borderRadius: "50%",
                     background: cfg.dot,
-                    border: "2px solid #0B0B0B",
+                    border: "2px solid var(--c-bg)",
                     boxShadow: `0 0 0 3px ${cfg.border}`,
                     zIndex: 1,
                   }} />
@@ -202,8 +202,8 @@ export default function Experience() {
                 <div
                   className="mb-2 min-w-0 flex-1 rounded-xl p-4 md:p-6"
                   style={{
-                    background: "#0B0B0B",
-                    border: "1px solid rgba(255,255,255,0.07)",
+                    background: "var(--c-bg)",
+                    border: "1px solid var(--c-line)",
                     borderLeft: `3px solid ${cfg.dot}`,
                   }}
                 >
@@ -213,7 +213,7 @@ export default function Experience() {
                       {/* Badge bidang (warna) + label jenis kegiatan */}
                       <div className="mb-2 flex flex-wrap items-center gap-2">
                         <span style={{
-                          fontSize: "11px",
+                          fontSize: "12px",
                           fontWeight: 500,
                           color: cfg.color,
                           background: cfg.bg,
@@ -226,9 +226,9 @@ export default function Experience() {
                         </span>
                         {exp.tag && (
                           <span style={{
-                            fontSize: "11px",
-                            color: "#9CA3AF",
-                            border: "1px solid rgba(255,255,255,0.12)",
+                            fontSize: "12px",
+                            color: "var(--c-text-dim)",
+                            border: "1px solid var(--c-line-strong)",
                             borderRadius: "999px",
                             padding: "2px 10px",
                             display: "inline-block",
@@ -242,19 +242,19 @@ export default function Experience() {
                         fontFamily: "var(--font-space-grotesk), sans-serif",
                         fontSize: "17px",
                         fontWeight: 600,
-                        color: "#EAEAEA",
+                        color: "var(--c-text)",
                         marginBottom: "2px",
                       }}>
                         {exp.role}
                       </h3>
-                      <p style={{ color: "#22C55E", fontSize: "13px" }}>{exp.company}</p>
+                      <p style={{ color: "var(--c-accent)", fontSize: "14px" }}>{exp.company}</p>
                     </div>
 
                     <div className="text-left md:text-right">
-                      <p style={{ color: "#9CA3AF", fontSize: "12px", fontFamily: "monospace" }}>
+                      <p style={{ color: "var(--c-text-dim)", fontSize: "13px", fontFamily: "monospace" }}>
                         {exp.period}
                       </p>
-                      <p style={{ color: "#6B7280", fontSize: "11px", marginTop: "2px" }}>
+                      <p style={{ color: "var(--c-muted)", fontSize: "12px", marginTop: "2px" }}>
                         {exp.location}
                       </p>
                     </div>
@@ -264,8 +264,8 @@ export default function Experience() {
                   <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginTop: "16px" }}>
                     {exp.points.map((point, j) => (
                       <div key={j} style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
-                        <span style={{ color: cfg.color, fontSize: "12px", flexShrink: 0, marginTop: "2px" }}>▸</span>
-                        <p style={{ fontSize: "14px", color: "#9CA3AF", lineHeight: 1.6 }}>{point}</p>
+                        <span style={{ color: cfg.color, fontSize: "13px", flexShrink: 0, marginTop: "2px" }}>▸</span>
+                        <p style={{ fontSize: "15px", color: "var(--c-text-dim)", lineHeight: 1.6 }}>{point}</p>
                       </div>
                     ))}
                   </div>
